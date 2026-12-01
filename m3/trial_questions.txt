@@ -1,0 +1,36 @@
+# Trial questions (validation set): used while improving the classifiers.
+# New sentences, not in set 1. Never reuse these in set 2.
+# Format: correct_intent | question
+
+driver_performance | How many races did Leclerc win in 2024?
+driver_performance | What is Alonso's best ever result at Interlagos?
+
+constructor_performance | How many championship points did McLaren collect in 2024?
+constructor_performance | How often did Ferrari cars reach the chequered flag in 2019?
+
+head_to_head | Between Hamilton and Russell, who had more podiums in 2024?
+head_to_head | Did Sainz or Leclerc score more in 2023?
+
+race_circuit_facts | Did Hamilton win the 2019 German Grand Prix?
+race_circuit_facts | Which city hosts the Hungaroring?
+
+qualifying_grid | Who was on pole in Baku in 2023?
+qualifying_grid | How many front-row starts did Norris have in 2024?
+
+pit_stops | Who had the quickest stop at Silverstone in 2023?
+pit_stops | How many times did Verstappen visit the pit lane at the 2022 Dutch Grand Prix?
+
+season_history | Who won the drivers' title in 2019?
+season_history | How many Grand Prix were held in 1976?
+
+retirements | How many races did Lotus fail to finish in 1985?
+retirements | What stopped Schumacher from finishing the 2006 Japanese Grand Prix?
+
+out_of_scope | Who won the 2022 World Cup?
+out_of_scope | What engine oil does Mercedes use?
+
+podium_prediction | What's the probability that Russell finishes in the top three at the 2024 Las Vegas Grand Prix?
+podium_prediction | If Norris starts 2nd in Abu Dhabi 2024, will he make the podium?
+
+driver_profile | What is Pierre Gasly's date of birth?
+driver_profile | Which nation does Yuki Tsunoda represent?

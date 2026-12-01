@@ -12,6 +12,30 @@ from names import plain
 SKIP = {"driver", "will", "may", "march", "can", "long", "hill", "brown", "bell", "miles", "rose", "young", "the"}
 
 
+# Words that only make sense in an F1 question. Deliberately leaves out general
+# words such as "win", "car" or "fast", which also appear in other topics.
+F1_WORDS = re.compile(
+    r"\b(f1|formula (1|one)|grand prix|gp|races?|racing|raced|drivers?|teams?|"
+    r"constructors?|teammates?|poles?|pit\w*|podiums?|champion\w*(?! league)|title|seasons?|"
+    r"laps?|qualif\w*|circuits?|tracks?|grid|standings|dnfs?|retir\w*|overtak\w*|"
+    r"chequered flag|winners?|calendar|rounds?|points)\b"
+)
+
+
+def mentions_f1(message, names):
+    """Out-of-scope check (not similarity): does the message name anything F1
+    (a driver, team, circuit or Grand Prix) or use an F1 word?
+
+    The brief says a message must not be marked out of scope by similarity
+    alone. This check is separate from both classifiers: a message with no F1
+    name and no F1 word is out of scope, whatever the classifier guessed.
+    """
+    if F1_WORDS.search(plain(message)):
+        return True
+    _, found = replace_names(message, names)
+    return any(kind != "YEAR" for kind, _, _ in found)
+
+
 def replace_names(message, names):
     """Return (replaced message, list of what was found).
 
