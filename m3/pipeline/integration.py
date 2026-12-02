@@ -162,8 +162,11 @@ def _route(state, turn, models, logger, *, user_message, question, intent, inten
 
     # ---- 6. Everything known: commit to the cache -------------------------------
     state.cache.commit(entities, intent, turn)
+    # "used": the slots this intent's template actually receives. The answer
+    # shows only these; the full cache stays in the sidebar and the trace.
     trace_base = {"intent": intent, "intent_info": intent_info,
-                  "entities": entities, "provenance": provenance}
+                  "entities": entities, "provenance": provenance,
+                  "used": params_for(intent, entities)}
 
     # ---- 7. Podium prediction -> prediction view ------------------------------
     if intent == PODIUM_PREDICTION:

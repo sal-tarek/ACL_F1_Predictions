@@ -35,7 +35,18 @@ running the app in a browser, or design review.
 | 19 | "Default" fields were not visibly grey | UI | Fixed |
 | 20 | Classifier crashed on a fresh machine (WordNet missing) | setup | Fixed (documented) |
 | 21 | Common surnames always ask back (Hamilton, Verstappen) | entities | **Open: team decision** |
-| 22 | Answer shows cached entities the template didn't use | UI / trace | **Open** |
+| 22 | Answer shows cached entities the template didn't use | UI / trace | Fixed |
+| 23 | Theme CSS turned Streamlit's icons into words ("keyboard_double_…") | UI | Fixed |
+| 24 | Fonts fell back to a serif font when Google Fonts could not load | UI | Fixed |
+| 25 | Interactive graph (700 KB each) slowed the chat as answers piled up | UI / performance | Fixed |
+| 26 | Graph page pulled files from outside sites (CDN) and broken local paths | UI / offline | Fixed |
+| 27 | Graph drawn inside the closed trace panel had zero size | UI | Fixed |
+| 28 | Cache-change toasts were lost on rerun, and too many per turn | UI | Fixed |
+| 29 | Each answer re-streamed word by word on every rerun | UI | Fixed |
+| 30 | Animations could slow the live evaluation | UI / demo | Fixed |
+| 31 | SHAP value labels clipped at the chart edge | UI | Fixed |
+| 32 | `pip install pyvis` failed on Windows (needs IPython) | setup | Fixed |
+| 33 | Test fixture CSVs were silently left out of the repo | setup / tests | Fixed |
 
 ---
 
@@ -172,8 +183,85 @@ running the app in a browser, or design review.
   say so in the answer.
 - **Owner:** team decision (`NOTES_FOR_DISCUSSION.md` §3).
 
-### 22. Answer shows cached entities the template didn't use (open)
-- **Problem:** after a Hamilton question, the German GP answer's "Entities used" line also lists
+### 22. Answer shows cached entities the template didn't use
+- **Problem:** after a Hamilton question, the German GP answer's "Entities used" line also listed
   `driver = Lewis Hamilton (cache)`, although the race template doesn't use the driver. The parameters
-  are correct; only the display is misleading.
-- **Planned fix:** show the template's parameters in "Entities used", and the full cache only in the sidebar.
+  were correct; only the display was misleading.
+- **Fix:** the trace now records `used`, the slots the intent's template actually receives. The answer
+  shows only those ("Used in the query"). The trace's entity table marks them with ✓, and the full
+  cache stays in the sidebar.
+- **Found by:** browser screenshot. **Test:** `test_full_flow_with_member1` (asserts `used`).
+
+### 23. Theme CSS turned Streamlit's icons into words
+- **Problem:** after the F1 theme was added, the sidebar showed "keyboard_double_…" and the expander
+  showed "_arrow_right Retrieval trace".
+- **Cause:** Streamlit draws icons as ligatures of an icon font. A broad font rule
+  (`[class*="st-"]`) replaced that font, so the icon names showed as text.
+- **Fix:** the font is set only on text elements, and the icon font is restored explicitly.
+- **Found by:** screenshot review.
+
+### 24. Fonts fell back to a serif font when Google Fonts could not load
+- **Problem:** with no internet (as in the test sandbox, and possibly the evaluation room), the
+  podium name and gauge title showed in a serif font.
+- **Fix:** every font rule has a fallback stack (`'Titillium Web', 'Segoe UI', sans-serif`;
+  `'JetBrains Mono', Consolas, monospace`).
+- **Found by:** screenshot review.
+
+### 25. Interactive graph slowed the chat as answers piled up
+- **Problem:** each interactive subgraph page is about 700 KB (the graph library is embedded so it
+  works offline). Drawing one for every answer in the history made each rerun slower.
+- **Fix:** only the newest graph answer is interactive by default. Older ones show the static drawing,
+  with a toggle to make them interactive. Node table, edge table and relationship statements are always shown.
+- **Found by:** measuring the generated page size.
+
+### 26. Graph page pulled files from outside sites
+- **Problem:** pyvis's page linked Bootstrap from a CDN and `../node_modules/vis` (a broken path),
+  so it depended on the internet and logged errors.
+- **Fix:** the graph library is embedded (`cdn_resources="in_line"`), and the unused external links
+  are removed. The drawing works offline.
+- **Found by:** inspecting the generated HTML.
+
+### 27. Graph drawn inside the closed trace panel had zero size
+- **Problem:** the subgraph is created while the "Retrieval trace" panel is closed, so the graph
+  library measured a 0×0 area. When opened, nodes were off-screen.
+- **Fix:** the graph re-fits when its area changes size (ResizeObserver), and after the layout settles.
+- **Found by:** browser screenshot.
+
+### 28. Cache-change toasts were lost on rerun, and too many per turn
+- **Problem:** a toast shown just before `st.rerun()` disappears. Replacing a year range also produced
+  three toasts ("season → 2016", "year_from cleared", "year_to cleared").
+- **Fix:** toasts are queued in the session and shown at the start of the next run, as one toast per
+  turn ("Cache: season → 2016 · year_from, year_to cleared").
+- **Found by:** browser screenshot.
+
+### 29. Each answer re-streamed word by word on every rerun
+- **Problem:** streaming every answer would replay old answers whenever anything was clicked.
+- **Fix:** only the newest turn streams, once. History is shown instantly.
+- **Found by:** design review.
+
+### 30. Animations could slow the live evaluation
+- **Fix:** a **Fast demo mode** toggle in the sidebar turns off the lights-out loader, streaming and
+  podium animation (a CSS rule disables all animations). Nothing the brief requires is ever hidden
+  behind an animation: the cache, trace, model ids and error text are always plain elements.
+- **Found by:** playbook rule ("animation never hides or delays anything the brief requires").
+
+### 31. SHAP value labels clipped at the chart edge
+- **Fix:** the x-axis gets 30% padding on both sides, so the +/- labels fit.
+- **Found by:** screenshot review.
+
+### 32. `pip install pyvis` failed on Windows (needs IPython)
+- **Problem:** on a teammate's Windows laptop (Python 3.13, slow network), pip could not resolve
+  pyvis's `ipython` dependency, so the interactive graph could not be installed.
+- **Cause:** pyvis is a notebook tool that requires IPython, which the app never uses.
+- **Fix:** removed pyvis. The app ships the graph library it actually needs
+  (`ui/vendor/vis-network.min.js`, v9.1.2, MIT/Apache-2.0) and builds the page itself, so there is
+  one less package to install, and it works offline on any evaluation laptop. Data is embedded as JSON
+  with `</` escaped, so a name in the data cannot break the page.
+- **Found by:** installing on the team's Windows machine.
+
+### 33. Test fixture CSVs were silently left out of the repo
+- **Problem:** the tests passed locally but 15 failed on a clean copy of the pushed branch.
+- **Cause:** the repo's `.gitignore` excludes every folder named `data/` (for the real CSVs), which also
+  matched `m3/tests/fixtures/data/` (four tiny fake CSVs the tests use). Git skipped them without a warning.
+- **Fix:** an exception in `.gitignore` (`!m3/tests/fixtures/data/`). The real `data/` stays ignored.
+- **Found by:** running the tests on a fresh copy of the branch (`git archive`) before sending the update.

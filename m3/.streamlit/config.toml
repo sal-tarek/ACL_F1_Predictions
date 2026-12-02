@@ -1,0 +1,13 @@
+[theme]
+base = "dark"
+primaryColor = "#E10600"              # F1 racing red
+backgroundColor = "#0E0E13"           # carbon black
+secondaryBackgroundColor = "#1A1A23"
+textColor = "#F1F1F4"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+runOnSave = false

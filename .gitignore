@@ -13,3 +13,5 @@ logs/
 .env
 .streamlit/secrets.toml
 .pytest_cache/
+# ...but keep the tiny test fixtures (fake CSVs used by m3/tests)
+!m3/tests/fixtures/data/

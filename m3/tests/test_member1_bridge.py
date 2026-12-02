@@ -92,3 +92,6 @@ def test_full_flow_with_member1(tmp_path, monkeypatch):
     r = handle_message(state, "2019", models, logger)[-1]
     assert r["type"] == "answer"
     assert r["trace"]["params"] == {"race": "German Grand Prix", "season": 2019}
+    # improvement #22: the answer shows only what the query used, not the cached driver
+    assert r["trace"]["used"] == {"race": "German Grand Prix", "season": 2019}
+    assert r["trace"]["entities"]["driver"] == "Lewis Hamilton"   # still in the cache

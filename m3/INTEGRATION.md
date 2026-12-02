@@ -48,7 +48,11 @@ To plug a part in, edit only `pipeline/adapters.py` (one import each).
 | `pipeline/adapters.py` | One place to swap stubs for real modules |
 | `pipeline/member1_bridge.py` | Salma's code → contracts |
 | `pipeline/logger.py` | One JSONL record per turn (and per model) |
-| `pipeline/trace_view.py` | Subgraph → drawing, node table, edge table, relationship statements |
+| `pipeline/trace_view.py` | Subgraph → static drawing, node table, edge table, relationship statements |
+| `ui/theme.py` | F1 look: CSS, banner, entity chips, cache cards, lights-out loader, podium reveal, team colours |
+| `ui/charts.py` | Probability gauge, local SHAP bars (Plotly), interactive subgraph (bundled vis-network, works offline) |
+| `ui/vendor/vis-network.min.js` | vis-network 9.1.2 (MIT/Apache-2.0), bundled so no extra package is needed |
+| `.streamlit/config.toml` | Dark carbon / racing-red theme |
 | `pipeline/features.py`, `pipeline/prediction.py` | Manual input spec, validation, the prediction path |
 | `tests/` | Integration tests (stubs) and Member 1 bridge tests (fixture CSVs) |
 
@@ -90,3 +94,9 @@ To plug a part in, edit only `pipeline/adapters.py` (one import each).
   the bridge already produces it, so her Part B can replace it with the same output.
 - Daniel: `FEATURE_SPEC` (9 M1 features), the node/edge format for graph-shaped results.
 - Layla: real `MODELS` ids, and `answer()` raising on API errors.
+
+## Demo tips
+
+- **Fast demo mode** (sidebar) turns off the animations for a quick live run.
+- The example buttons on the empty chat run the key scenarios in one click.
+- Toasts show each cache change ("Cache: season → 2016"); the sidebar cards flash the changed slot.
