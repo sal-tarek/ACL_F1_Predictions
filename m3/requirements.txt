@@ -1,0 +1,8 @@
+# Milestone 3 app (run from inside m3/: streamlit run app.py)
+streamlit>=1.40
+pandas>=2.0
+matplotlib>=3.7
+pytest>=8.0
+nltk>=3.8            # Member 1 rules classifier (lemmatizer); then: python -m nltk.downloader wordnet
+sentence-transformers  # only if F1_CLASSIFIER=embed
+# teammates add theirs: neo4j, shap, lime, scikit-learn/xgboost, joblib, groq/openai ...
