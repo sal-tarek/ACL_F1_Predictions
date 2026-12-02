@@ -47,6 +47,7 @@ running the app in a browser, or design review.
 | 31 | SHAP value labels clipped at the chart edge | UI | Fixed |
 | 32 | `pip install pyvis` failed on Windows (needs IPython) | setup | Fixed |
 | 33 | Test fixture CSVs were silently left out of the repo | setup / tests | Fixed |
+| 34 | Deprecation warning on Streamlit 1.68 (`components.html`) | UI / compatibility | Fixed |
 
 ---
 
@@ -265,3 +266,11 @@ running the app in a browser, or design review.
   matched `m3/tests/fixtures/data/` (four tiny fake CSVs the tests use). Git skipped them without a warning.
 - **Fix:** an exception in `.gitignore` (`!m3/tests/fixtures/data/`). The real `data/` stays ignored.
 - **Found by:** running the tests on a fresh copy of the branch (`git archive`) before sending the update.
+
+### 34. Deprecation warning on Streamlit 1.68 (`components.html`)
+- **Problem:** on a teammate's machine (Streamlit 1.68) the log warned that `st.components.v1.html`
+  will be removed and should be replaced with `st.iframe`.
+- **Fix:** a small helper uses `st.iframe` when available and falls back to `components.html` on older
+  versions, so the app works on both. Only our own generated graph page is embedded (data inside it is
+  escaped JSON), which is what `st.iframe` allows.
+- **Found by:** running the app on the team's Windows machine; checked on Streamlit 1.67 and 1.68.

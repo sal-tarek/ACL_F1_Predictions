@@ -12,7 +12,6 @@ import time
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 import config
 from pipeline import adapters
@@ -48,6 +47,16 @@ def warm_up() -> bool:
     """Load Member 1's name lists (and embedding model, if used) once."""
     adapters.warm_up()
     return True
+
+
+def show_html_page(html: str, height: int) -> None:
+    """Embed a full HTML page. st.iframe (Streamlit >= 1.68) replaces the
+    deprecated components.html; keep the old call for older versions."""
+    if hasattr(st, "iframe"):
+        st.iframe(html, height=height)
+    else:
+        import streamlit.components.v1 as components
+        components.html(html, height=height)
 
 
 def fast_mode() -> bool:
@@ -197,7 +206,7 @@ def render_trace(trace: dict, key: str, interactive_default: bool) -> None:
                                  key=f"live_{key}")
                 html = charts.subgraph_html(graph) if live else None
                 if html:
-                    components.html(html, height=440)
+                    show_html_page(html, height=440)
                 else:
                     st.graphviz_chart(tv.to_dot(graph))
             with t2:
