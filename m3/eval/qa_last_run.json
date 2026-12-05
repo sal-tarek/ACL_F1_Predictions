@@ -4,19 +4,19 @@
   "models": [
     "stub/qa-check"
   ],
-  "passed": 32,
-  "items": 38,
+  "passed": 35,
+  "items": 40,
   "by_category": {
-    "plain": "14/18",
+    "plain": "15/18",
     "follow_up": "4/5",
-    "ambiguous": "4/5",
+    "ambiguous": "6/7",
     "out_of_scope": "4/4",
     "empty": "4/4",
     "prediction": "2/2"
   },
   "failures_by_stage": {
     "intent": 4,
-    "entity": 2
+    "entity": 1
   },
   "results": [
     {
@@ -290,9 +290,9 @@
       "id": "rc1",
       "category": "plain",
       "question_type": "race_circuit_facts: race winner (name changed over the years)",
-      "ok": false,
-      "stage": "entity",
-      "failed_turn": "Who won the 2008 Brazilian Grand Prix?",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
       "turns": [
         {
           "user": "Who won the 2008 Brazilian Grand Prix?",
@@ -305,22 +305,28 @@
               "season": 2008
             }
           },
-          "ok": false,
-          "stage": "entity",
+          "ok": true,
+          "stage": null,
           "got": {
-            "outcome": "clarification",
+            "outcome": "answer",
             "intent": "race_circuit_facts",
-            "params": null,
-            "template": null,
+            "params": {
+              "race": "Brazilian Grand Prix",
+              "season": 2008
+            },
+            "template": "race_results",
             "prefill": null,
-            "options": [
-              "Brazilian Grand Prix",
-              "São Paulo Grand Prix"
-            ],
-            "text": "That name matches more than one Grand Prix. Which one do you mean: Brazilian Grand Prix or São Paulo Grand Prix?",
-            "answers": null
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, race is Brazilian Grand Prix, season is 2008, date is 2008-11-02, circuit is Autódromo José Carlos Pace, location is São Paulo, country is Brazil, finish is 1, driver is Felipe Massa, team is Ferrari, grid is 1, points is 10.0, status is Finished, fastest lap is True, fastest lap time is 1:13.736. (20 rows retrieved.)",
+                "error": false
+              }
+            ]
           },
-          "rows": 0,
+          "rows": 20,
           "gold_rows": 20
         }
       ]
@@ -1362,40 +1368,13 @@
     {
       "id": "am3",
       "category": "ambiguous",
-      "question_type": "ambiguous surname with a season",
+      "question_type": "ambiguous surname settled by the season (only Keke raced in 1982): no question back",
       "ok": true,
       "stage": null,
       "failed_turn": null,
       "turns": [
         {
           "user": "How many points did Rosberg score in 1982?",
-          "expect": {
-            "outcome": "clarification",
-            "options_include": [
-              "Keke Rosberg",
-              "Nico Rosberg"
-            ]
-          },
-          "ok": true,
-          "stage": null,
-          "got": {
-            "outcome": "clarification",
-            "intent": "driver_performance",
-            "params": null,
-            "template": null,
-            "prefill": null,
-            "options": [
-              "Nico Rosberg",
-              "Keke Rosberg"
-            ],
-            "text": "That name matches more than one driver. Which one do you mean: Nico Rosberg or Keke Rosberg?",
-            "answers": null
-          },
-          "rows": 0,
-          "gold_rows": null
-        },
-        {
-          "user": "Keke",
           "expect": {
             "outcome": "answer",
             "intent": "driver_performance",
@@ -1553,6 +1532,128 @@
           },
           "rows": 20,
           "gold_rows": 20
+        }
+      ]
+    },
+    {
+      "id": "am6",
+      "category": "ambiguous",
+      "question_type": "ambiguous surname the season only narrows (Michael and Ralf raced in 2001, Mick did not)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many podiums did Schumacher get in 2001?",
+          "expect": {
+            "outcome": "clarification",
+            "options_include": [
+              "Michael Schumacher",
+              "Ralf Schumacher"
+            ],
+            "options_exclude": [
+              "Mick Schumacher"
+            ]
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "clarification",
+            "intent": "driver_performance",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": [
+              "Ralf Schumacher",
+              "Michael Schumacher"
+            ],
+            "text": "That name matches more than one driver. Which one do you mean: Ralf Schumacher or Michael Schumacher?",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "Ralf",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Ralf Schumacher",
+              "season": 2001
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Ralf Schumacher",
+              "season": 2001
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Ralf Schumacher, starts is 17, wins is 3, podiums is 5, points is 49.0, poles is 1, fastest laps is 0, avg finish is 8.88, best finish is 1, did not finish is 7, first season is 2001, last season is 2001, teams is ['Williams'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "am7",
+      "category": "ambiguous",
+      "question_type": "two ambiguous surnames settled by the season (Lewis, not Duncan Hamilton; Nico, not Keke Rosberg)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who finished ahead more often in 2016, Hamilton or Rosberg?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "head_to_head",
+            "template": "h2h_compare",
+            "params": {
+              "driver": "Lewis Hamilton",
+              "driver2": "Nico Rosberg",
+              "season": 2016
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "head_to_head",
+            "params": {
+              "driver": "Lewis Hamilton",
+              "driver2": "Nico Rosberg",
+              "season": 2016
+            },
+            "template": "h2h_compare",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Lewis Hamilton, starts is 21, wins is 10, podiums is 17, points is 380.0, poles is 12, shared races is 21, finished ahead in shared races is 11, races as teammates is 21, finished ahead as teammates is 11, podiums as teammates is 17, shared qualifying sessions is 21, out qualified is 12. (2 rows retrieved.)",
+                "error": false
+              }
+            ]
+          },
+          "rows": 2,
+          "gold_rows": 2
         }
       ]
     },
@@ -1927,5 +2028,6 @@
         }
       ]
     }
-  ]
+  ],
+  "narrowing": true
 }

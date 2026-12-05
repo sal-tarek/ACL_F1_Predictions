@@ -13,7 +13,7 @@ from retrieval import db
 ITEMS = Q.load_items()
 TURNS = [(it["id"], k, t) for it in ITEMS for k, t in enumerate(it["turns"])]
 QUERY_TURNS = [x for x in TURNS if x[2]["expect"]["outcome"] in ("answer", "no_data")]
-EXPECT_KEYS = {"outcome", "intent", "template", "params", "options_include", "prefill"}
+EXPECT_KEYS = {"outcome", "intent", "template", "params", "options_include", "options_exclude", "prefill"}
 needs_graph = pytest.mark.skipif(not db.available(), reason="Neo4j not reachable")
 
 

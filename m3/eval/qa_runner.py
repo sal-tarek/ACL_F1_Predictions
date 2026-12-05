@@ -17,6 +17,7 @@ on the answers by Member 3; run_item returns every model's answer text for that.
 Command line (from m3/, Neo4j running, ../data present):
     ../.venv/Scripts/python eval/qa_runner.py                      stub LLM: checks the pipeline only
     ../.venv/Scripts/python eval/qa_runner.py --models a b         real models (once Member 3's code is in)
+    ../.venv/Scripts/python eval/qa_runner.py --no-narrow          the run before the season fix (report)
 Writes eval/qa_last_run.json and logs every turn to logs/qa_eval.jsonl.
 """
 from __future__ import annotations
@@ -81,7 +82,8 @@ def _stage(expect: dict, got: dict, gold) -> str | None:
         if got["outcome"] != "clarification":
             return "entity"                                # the ambiguity / missing slot was not asked
         missing = set(expect.get("options_include", [])) - set(got["options"] or [])
-        return "entity" if missing else None
+        extra = set(expect.get("options_exclude", [])) & set(got["options"] or [])
+        return "entity" if missing or extra else None
     if want == "refusal":
         return None if got["outcome"] == "refusal" else "intent"
     if got["outcome"] in ("rephrase", "refusal") or got["intent"] != expect["intent"]:
@@ -131,8 +133,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--models", nargs="+", default=list(STUB_MODELS))
     ap.add_argument("--only", nargs="+", help="item ids")
+    ap.add_argument("--no-narrow", action="store_true",
+                    help="switch off the season narrowing of ambiguous names (the 'before' run)")
     args = ap.parse_args()
     A.warm_up()
+    if args.no_narrow:
+        A.narrow_by_season = lambda ext: ext  # noqa: E731
     if not A.RETRIEVAL_SOURCE.startswith("graph"):
         sys.exit("Neo4j is not reachable: the gold rows need the graph.")
     items = [i for i in load_items() if not args.only or i["id"] in args.only]
@@ -144,8 +150,10 @@ def main() -> None:
     print(f"\n{run['passed']}/{run['items']} items pass | NLU {run['nlu']} | retrieval {run['retrieval']}")
     print("by category:", run["by_category"])
     print("failures by stage:", run["failures_by_stage"])
-    OUT.write_text(json.dumps(run, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    print(f"saved {OUT.relative_to(M3)}; turns logged to {LOG.relative_to(M3)}")
+    run["narrowing"] = not args.no_narrow
+    out = OUT.with_name("qa_before_narrowing.json") if args.no_narrow else OUT
+    out.write_text(json.dumps(run, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    print(f"saved {out.relative_to(M3)}; turns logged to {LOG.relative_to(M3)}")
 
 
 if __name__ == "__main__":

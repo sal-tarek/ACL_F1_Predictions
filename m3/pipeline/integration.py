@@ -74,6 +74,10 @@ def _handle_locked(state, message, models, logger):
 def _process(state: SessionState, message: str, turn: int, models: list[str],
              logger: TurnLogger) -> list[dict]:
     ext: Extraction = A.extract_entities(message)
+    try:                                  # "Rosberg ... 1982" -> only Keke raced then: no need to ask
+        ext = A.narrow_by_season(ext)
+    except Exception:                     # graph down: ask back as before
+        log.exception("narrow_by_season failed")
 
     # ---- 1. Is this the answer to a clarifying question? ----------------------
     if state.pending is not None:

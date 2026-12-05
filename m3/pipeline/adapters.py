@@ -32,11 +32,14 @@ else:
 _ret = os.environ.get("F1_RETRIEVAL", "auto")
 if _ret == "graph" or _ret == "auto" and __import__("retrieval.db").db.available():
     from retrieval import run_template                                  # noqa: E402,F401
+    from retrieval.narrow import narrow_by_season                       # noqa: E402,F401
     RETRIEVAL_SOURCE = "graph (Neo4j)"
 else:
     from stubs.stub_retrieval import run_template                       # noqa: E402,F401
+    narrow_by_season = lambda ext: ext  # noqa: E731
     RETRIEVAL_SOURCE = "stub (Neo4j not reachable)"
 #   run_template(intent: str, params: dict) -> RetrievalResult
+#   narrow_by_season(ext: Extraction) -> Extraction   (the message's year settles ambiguous names)
 # Prediction: the saved Milestone 1 model (models/c_gb, written once by
 # tools/export_m1_model.py); the stub only if those files are missing. Force with F1_PREDICT=model|stub.
 _pred = os.environ.get("F1_PREDICT", "auto")
