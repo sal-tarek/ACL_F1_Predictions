@@ -12,6 +12,14 @@ _COLORS = {"Driver": "#4C78A8", "Constructor": "#F58518", "Race": "#54A24B",
 
 def _caption(node: dict) -> str:
     p = node.get("props", {})
+    # Milestone 2 property names (the real graph), then the generic ones
+    if "forename" in p or "surname" in p:
+        return f"{p.get('forename', '')} {p.get('surname', '')}".strip()
+    for key in ("constructor_name", "circuit_name", "status"):
+        if key in p:
+            return str(p[key])
+    if "positionText" in p:
+        return f"P{p['positionText']}"
     for key in ("name", "year", "position"):
         if key in p:
             extra = f" {p['year']}" if key == "name" and "year" in p else ""

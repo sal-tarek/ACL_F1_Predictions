@@ -57,6 +57,14 @@ def shap_bars(contributions: dict) -> go.Figure:
 
 def _caption(node: dict) -> str:
     p = node.get("props", {})
+    # Milestone 2 property names (the real graph)
+    if "forename" in p or "surname" in p:
+        return f"{p.get('forename', '')} {p.get('surname', '')}".strip()
+    for key in ("constructor_name", "circuit_name"):
+        if key in p:
+            return str(p[key])
+    if "positionText" in p:
+        return f"P{p['positionText']}"
     if "name" in p:
         return f"{p['name']} {p['year']}" if "year" in p else str(p["name"])
     for key in ("year", "position", "status"):

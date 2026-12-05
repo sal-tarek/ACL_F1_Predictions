@@ -27,7 +27,15 @@ else:
 #   extract_entities(message: str) -> Extraction
 
 # ---- Member 2 (Daniel): Cypher templates + prediction ---------------------------
-from stubs.stub_retrieval import run_template                           # noqa: E402,F401
+# LIVE when the Neo4j graph is reachable (intents without a template yet still use
+# the stub inside it); otherwise the stub. Force with F1_RETRIEVAL=graph|stub.
+_ret = os.environ.get("F1_RETRIEVAL", "auto")
+if _ret == "graph" or _ret == "auto" and __import__("retrieval.db").db.available():
+    from retrieval import run_template                                  # noqa: E402,F401
+    RETRIEVAL_SOURCE = "graph (Neo4j)"
+else:
+    from stubs.stub_retrieval import run_template                       # noqa: E402,F401
+    RETRIEVAL_SOURCE = "stub (Neo4j not reachable)"
 #   run_template(intent: str, params: dict) -> RetrievalResult
 from stubs.stub_predict import predict                                  # noqa: E402,F401
 #   predict(features: dict, context: dict) -> PredictionResult

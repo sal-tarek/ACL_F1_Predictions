@@ -159,7 +159,8 @@ def sidebar(state: SessionState) -> list[str]:
                            file_name="turns.jsonl", width="stretch",
                            disabled=not log_path.exists())
         st.caption(f"Session `{state.session_id}` · log `{log_path.name}`  \n"
-                   f"Intent + entities: `{adapters.NLU_SOURCE}`")
+                   f"Intent + entities: `{adapters.NLU_SOURCE}`  \n"
+                   f"Retrieval: `{adapters.RETRIEVAL_SOURCE}`")
     return models
 
 
