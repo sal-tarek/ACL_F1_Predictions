@@ -89,6 +89,7 @@ class PredictionResult:
     contributions: dict             # feature -> local SHAP/LIME contribution
     actual_finish: Optional[int] = None   # None if race unknown / future
     graph_facts: list = field(default_factory=list)  # pre-race facts used in the explanation
+    race_rank: Optional[dict] = None      # race in the data: {"rank", "field", "top3"} by model probability
 
 
 def to_dict(obj: Any) -> Any:

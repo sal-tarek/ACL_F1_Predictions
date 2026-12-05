@@ -26,7 +26,7 @@ def test_route_to_prediction_and_validate(tmp_path, monkeypatch):
     at.chat_input[0].set_value("Predict Norris at the 2024 Miami Grand Prix from P3").run()
     assert not at.exception
     assert at.session_state["view"].endswith("Podium prediction")
-    assert at.session_state["pred_values"]["grid_position"] == 3
+    assert at.session_state["pred_values"]["grid_clean"] == 3            # chat "from P3" beats the data value
     predict = [b for b in at.button if "Predict" in b.label][0]
     predict.click().run()
     assert not at.exception

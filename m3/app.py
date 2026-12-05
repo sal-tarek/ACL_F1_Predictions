@@ -87,12 +87,23 @@ def init_state() -> None:
 
 
 def apply_prefill(prefill: dict) -> None:
-    """Chat -> prediction view: fill fields from extracted entities; the rest = defaults (grey)."""
+    """Chat -> prediction view: fill fields from extracted entities; the rest = defaults (grey).
+
+    A race in the data first fills the 9 features with the values the MS1 model used
+    (grey, "from MS1 data"); what the message says (e.g. "from P3") then overrides them."""
     ss = st.session_state
+    prefill = dict(prefill)
+    if "grid_position" in prefill:                     # chat slot -> the model's feature name
+        prefill["grid_clean"] = prefill.pop("grid_position")
     values = blank_prediction_values()
     source = {k: "default" for k in values}
+    known = adapters.known_race_features(prefill.get("driver"), prefill.get("race"), prefill.get("season"))
+    for k, v in (known or {}).items():
+        if k in values and (k != "constructor" or not prefill.get("constructor")):
+            values[k] = v
+            source[k] = "data"
     for k, v in prefill.items():
-        if k in values:
+        if k in values and v is not None:
             values[k] = v
             source[k] = "chat"
     ss.pred_values, ss.pred_source = values, source
@@ -160,7 +171,8 @@ def sidebar(state: SessionState) -> list[str]:
                            disabled=not log_path.exists())
         st.caption(f"Session `{state.session_id}` · log `{log_path.name}`  \n"
                    f"Intent + entities: `{adapters.NLU_SOURCE}`  \n"
-                   f"Retrieval: `{adapters.RETRIEVAL_SOURCE}`")
+                   f"Retrieval: `{adapters.RETRIEVAL_SOURCE}`  \n"
+                   f"Prediction: `{adapters.PREDICT_SOURCE}`")
     return models
 
 
@@ -324,6 +336,8 @@ def chat_view(state: SessionState, models: list[str]) -> None:
 # =============================================================================
 def _label(text: str, name: str) -> str:
     src = st.session_state.pred_source.get(name, "default")
+    if src == "data":
+        return f":gray[{text} — from MS1 data]"
     return f":gray[{text} — default]" if src == "default" else text
 
 
@@ -335,8 +349,9 @@ def _mark_edited(name: str, key: str) -> None:
 def prediction_view(state: SessionState, models: list[str]) -> None:
     ss = st.session_state
     theme.banner("Saved Milestone 1 model · live local explanation · pre-race facts from the graph")
-    st.caption("Fields in :gray[grey] use default values (not taken from your message). "
-               "Every value can be edited. Missing or out-of-range values are refused.")
+    st.caption("Fields in :gray[grey] were not taken from your message: either the values the Milestone 1 "
+               "model used for this race (from MS1 data) or a default. Every value can be edited. "
+               "Missing or out-of-range values are refused.")
     v, vals = ss.pred_version, ss.pred_values
 
     # ---- context
@@ -373,16 +388,25 @@ def prediction_view(state: SessionState, models: list[str]) -> None:
         with cols[i % 2]:
             raw[name] = st.number_input(
                 _label(f"{spec['label']} ({range_text(spec)})", name),
-                value=val, step=1 if is_int else 0.5, format="%d" if is_int else "%.1f",
+                value=val, step=1 if is_int else spec.get("step", 0.5),
+                format="%d" if is_int else spec.get("format", "%.1f"),
                 help=f"{spec['help']} Valid range: {range_text(spec)}.",
                 key=key, on_change=_mark_edited, args=(name, key))
 
-    b1, b2, _ = st.columns([1, 1, 4])
+    b1, b2, b3, _ = st.columns([1, 1, 1.4, 2.6])
     if b1.button("🔮 Predict", type="primary", width="stretch"):
         ss.pred_output = run_prediction(state, get_logger(), ctx, raw, models[0])
     if b2.button("↺ Reset", width="stretch"):
         apply_prefill({})
         st.rerun()
+    if b3.button("📥 Fill from data", width="stretch",
+                 help="Driver + Grand Prix + season of a race in 1950-2024: load the values the "
+                      "Milestone 1 model used for it."):
+        found = adapters.known_race_features(ctx.get("driver"), ctx.get("race"), ctx.get("season"))
+        if found:
+            apply_prefill({k: v for k, v in ctx.items() if v not in (None, "")})
+            st.rerun()
+        st.warning("That driver did not start that race in the data (1950-2024): type the values instead.")
 
     out = ss.pred_output
     if not out:
@@ -401,10 +425,19 @@ def prediction_view(state: SessionState, models: list[str]) -> None:
     with p:
         st.markdown(theme.podium_html(ctx.get("driver"), r.predicted_class == "Podium", r.probability),
                     unsafe_allow_html=True)
-        m1, m2 = st.columns(2)
+        m1, m2, m3 = st.columns(3)
         m1.metric("Predicted class", r.predicted_class, help=f"Threshold {r.threshold:.2f} (from Milestone 1)")
         m2.metric("Actual finish", f"P{r.actual_finish}" if r.actual_finish else "Unknown",
                   help="Shown when the race is in the data.")
+        rr = getattr(r, "race_rank", None)
+        m3.metric("Model's pre-race rank", f"{rr['rank']} of {rr['field']}" if rr else "Unknown",
+                  help="The model's guess before the race, not the finishing position: this driver's "
+                       "podium probability ranked against every driver of the same race (races in the "
+                       "data only). The model scores one driver at a time, so it can call more or "
+                       "fewer than 3 drivers 'podium'.")
+        if rr:
+            st.caption(f"Model's pre-race top 3: {', '.join(rr['top3'])}. "
+                       f"{rr['above_threshold']} of {rr['field']} drivers are above the threshold.")
 
     left, right = st.columns(2)
     with left:

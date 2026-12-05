@@ -160,13 +160,13 @@ def test_podium_routing_prefill(env):
 def test_feature_validation():
     ok, errs = validate_features(default_values())
     assert not errs
-    bad = {**default_values(), "grid_position": 30, "driver_podiums_last5": None,
-           "driver_points_before": "abc", "driver_avg_finish_last5": 2.5}
+    bad = {**default_values(), "grid_clean": 40, "form_podium_rate": None,
+           "champ_pos": "abc", "quali_gap_pct": 2.5}
     clean, errs = validate_features(bad)
     assert len(errs) == 3
     assert any("outside the valid range" in e for e in errs)
     assert any("missing" in e for e in errs)
-    _, errs = validate_features({**default_values(), "grid_position": 3.5})
+    _, errs = validate_features({**default_values(), "grid_clean": 3.5})
     assert any("whole number" in e for e in errs)
 
 

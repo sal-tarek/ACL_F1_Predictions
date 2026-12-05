@@ -15,15 +15,25 @@ THRESHOLD = 0.40   # placeholder; use the threshold selected in Milestone 1
 # Tiny lookup so the "actual finish" field can be shown.
 _ACTUAL = {("Lando Norris", "Miami Grand Prix", 2024): 1}
 
-_WEIGHTS = {
-    "grid_position": -0.35,
-    "driver_points_before": 0.006,
-    "constructor_points_before": 0.003,
-    "driver_podiums_last5": 0.45,
-    "driver_avg_finish_last5": -0.15,
+_WEIGHTS = {            # fake weights on the real feature names (see pipeline/features.py)
+    "grid_clean": -0.35,
+    "grid_minus_quali": -0.05,
+    "quali_gap_pct": -0.4,
+    "form_podium_rate": 2.0,
+    "career_starts": 0.002,
+    "champ_pos": -0.15,
+    "team_form": 1.5,
+    "team_mech_rel": -1.0,
+    "pace_form": -20.0,
 }
-_BASELINE = {"grid_position": 10, "driver_points_before": 80, "constructor_points_before": 150,
-             "driver_podiums_last5": 1, "driver_avg_finish_last5": 9}
+_BASELINE = {"grid_clean": 10, "grid_minus_quali": 0, "quali_gap_pct": 1.5, "form_podium_rate": 0.1,
+             "career_starts": 80, "champ_pos": 10, "team_form": 0.1, "team_mech_rel": 0.0,
+             "pace_form": 1.01}
+
+
+def known_race_features(driver, race, season):
+    """The stub knows no race: the form keeps its defaults."""
+    return None
 
 
 def predict(features: dict, context: dict) -> PredictionResult:

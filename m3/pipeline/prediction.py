@@ -48,7 +48,8 @@ def run_prediction(state: SessionState, logger: TurnLogger, context: dict,
                results={"probability": result.probability, "class": result.predicted_class,
                         "threshold": result.threshold, "contributions": result.contributions,
                         "actual_finish": result.actual_finish,
-                        "graph_facts": result.graph_facts},
+                        "graph_facts": result.graph_facts,
+                        "race_rank": result.race_rank},
                **log_extra)
     return {"result": result, "explanation": explanation}
 

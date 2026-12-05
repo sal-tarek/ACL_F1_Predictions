@@ -37,7 +37,17 @@ else:
     from stubs.stub_retrieval import run_template                       # noqa: E402,F401
     RETRIEVAL_SOURCE = "stub (Neo4j not reachable)"
 #   run_template(intent: str, params: dict) -> RetrievalResult
-from stubs.stub_predict import predict                                  # noqa: E402,F401
+# Prediction: the saved Milestone 1 model (models/c_gb, written once by
+# tools/export_m1_model.py); the stub only if those files are missing. Force with F1_PREDICT=model|stub.
+_pred = os.environ.get("F1_PREDICT", "auto")
+if _pred == "model" or _pred == "auto" and __import__("predictor").available():
+    from predictor import predict, known_race_features                  # noqa: E402,F401
+    PREDICT_SOURCE = "saved Milestone 1 model (C-GB)"
+else:
+    from stubs.stub_predict import predict, known_race_features         # noqa: E402,F401
+    PREDICT_SOURCE = "stub (models/c_gb not found)"
+#   predict(features: dict, context: dict) -> PredictionResult
+#   known_race_features(driver, race, season) -> dict | None   (form defaults for a race in the data)
 #   predict(features: dict, context: dict) -> PredictionResult
 
 # ---- Member 3 (Layla): LLM layer --------------------------------------------------
