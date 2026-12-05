@@ -43,8 +43,13 @@ def generate_answer(model: str, question: str, intent: str, entities: dict,
 
 def explain_prediction(model: str, context: dict, features: dict, probability: float,
                        predicted_class: str, contributions: dict, graph_facts: list) -> LLMResult:
-    prompt = (f"Explain podium prediction. features={features} prob={probability:.2f} "
-              f"contributions={contributions} facts={graph_facts}")
+    try:        # Member 2's real prompt (predictor/explanation.py): Member 3 sends exactly this
+        from predictor.explanation import build_explanation_prompt, prompt_text
+        prompt = prompt_text(build_explanation_prompt(context, features, probability, predicted_class,
+                                                      contributions, graph_facts))
+    except Exception:  # stub prediction names or no saved model: keep the old placeholder
+        prompt = (f"Explain podium prediction. features={features} prob={probability:.2f} "
+                  f"contributions={contributions} facts={graph_facts}")
     t0 = time.perf_counter()
     if model in FAILING_STUB_MODELS:
         raise ConnectionError("stub model configured to fail")

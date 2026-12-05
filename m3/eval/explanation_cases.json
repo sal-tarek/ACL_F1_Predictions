@@ -1,0 +1,869 @@
+{
+  "about": "Each case holds everything explain_prediction() receives (context, features, probability, class, contributions, graph facts), the exact prompt built by predictor/explanation.py, and what a FAITHFUL explanation must say (the factors listed in the prompt and their direction), so Member 3 can score fidelity the same way for every LLM. Needs the saved model (models/c_gb) and Neo4j running (for the pre-race facts).",
+  "cases": [
+    {
+      "id": "norris_miami_2024",
+      "why_in_set": "just above the threshold; won the race",
+      "context": {
+        "driver": "Lando Norris",
+        "race": "Miami Grand Prix",
+        "season": 2024,
+        "constructor": "McLaren"
+      },
+      "features": {
+        "grid_clean": 5,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 0.2554482318192663,
+        "form_podium_rate": 0.4,
+        "career_starts": 109,
+        "champ_pos": 5,
+        "team_form": 0.2,
+        "team_mech_rel": -0.0276315789473684,
+        "pace_form": 0.9919350141726802
+      },
+      "probability": 0.3631,
+      "threshold": 0.362,
+      "predicted_class": "Podium",
+      "actual_finish": 1,
+      "race_rank": {
+        "rank": 5,
+        "field": 20,
+        "top3": [
+          "Max Verstappen (63%)",
+          "Charles Leclerc (57%)",
+          "Carlos Sainz (52%)"
+        ],
+        "above_threshold": 5
+      },
+      "contributions": {
+        "grid_clean": 1.2158,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": 0.0656,
+        "form_podium_rate": 0.3003,
+        "career_starts": 0.0,
+        "champ_pos": 0.2108,
+        "team_form": 0.4014,
+        "team_mech_rel": 0.0065,
+        "pace_form": -0.0051,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, Lando Norris had 108 Grand Prix starts, 0 wins and 15 podiums.",
+        "At Miami International Autodrome before this race: 2 starts, 0 wins, 0 podiums, best finish P17.",
+        "Lando Norris's last 5 starts before this race: Chinese Grand Prix 2024: P2; Japanese Grand Prix 2024: P5; Australian Grand Prix 2024: P3; Saudi Arabian Grand Prix 2024: P8; Bahrain Grand Prix 2024: P6.",
+        "McLaren in its last 20 races before this one: 37 of 40 cars finished (92%), 11 podium finishes."
+      ],
+      "facts_cutoff": "2024-05-05",
+      "faithful_explanation_must": {
+        "say_class": "Podium",
+        "name_up": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "driver podium rate, last 10 starts"
+        ],
+        "name_down": [],
+        "pushes": {
+          "up": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": 1.2158,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": 0.4014,
+              "size": "moderately"
+            },
+            {
+              "feature": "form_podium_rate",
+              "plain": "driver podium rate, last 10 starts",
+              "value": 0.3003,
+              "size": "moderately"
+            }
+          ],
+          "down": []
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Lando Norris (McLaren), 2024 Miami Grand Prix\n- Podium probability: 36.3%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Podium\n\nThe model's input values for this driver\n- starting grid slot: P5\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 0.26%\n- driver podium rate, last 10 starts: 0.40 (out of 1)\n- career race entries before this race (withdrawals included): 109\n- championship position before the race: P5\n- team podium rate, last 10 races: 0.20 (out of 1)\n- team mechanical failure rate vs the field: -0.03 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 0.992 (1 = the field's average lap time, below 1 = faster)\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- starting grid slot: strongly (+1.22)\n- team podium rate, last 10 races: moderately (+0.40)\n- driver podium rate, last 10 starts: moderately (+0.30)\nDown:\n- none\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, Lando Norris had 108 Grand Prix starts, 0 wins and 15 podiums.\n- At Miami International Autodrome before this race: 2 starts, 0 wins, 0 podiums, best finish P17.\n- Lando Norris's last 5 starts before this race: Chinese Grand Prix 2024: P2; Japanese Grand Prix 2024: P5; Australian Grand Prix 2024: P3; Saudi Arabian Grand Prix 2024: P8; Bahrain Grand Prix 2024: P6.\n- McLaren in its last 20 races before this one: 37 of 40 cars finished (92%), 11 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "verstappen_usa_2023",
+      "why_in_set": "started P6, near the threshold",
+      "context": {
+        "driver": "Max Verstappen",
+        "race": "United States Grand Prix",
+        "season": 2023,
+        "constructor": "Red Bull"
+      },
+      "features": {
+        "grid_clean": 6,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 0.2681641795753586,
+        "form_podium_rate": 0.9,
+        "career_starts": 180,
+        "champ_pos": 1,
+        "team_form": 0.65,
+        "team_mech_rel": -0.0525,
+        "pace_form": 0.988028973675514
+      },
+      "probability": 0.3717,
+      "threshold": 0.362,
+      "predicted_class": "Podium",
+      "actual_finish": 1,
+      "race_rank": {
+        "rank": 4,
+        "field": 20,
+        "top3": [
+          "Lando Norris (51%)",
+          "Lewis Hamilton (46%)",
+          "Charles Leclerc (44%)"
+        ],
+        "above_threshold": 4
+      },
+      "contributions": {
+        "grid_clean": 0.9508,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": 0.0656,
+        "form_podium_rate": 0.3477,
+        "career_starts": 0.0,
+        "champ_pos": 0.3892,
+        "team_form": 0.4777,
+        "team_mech_rel": 0.0065,
+        "pace_form": -0.0051,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, Max Verstappen had 180 Grand Prix starts, 49 wins and 93 podiums.",
+        "At Circuit of the Americas before this race: 7 starts, 2 wins, 4 podiums, best finish P1.",
+        "Max Verstappen's last 5 starts before this race: Qatar Grand Prix 2023: P1; Japanese Grand Prix 2023: P1; Singapore Grand Prix 2023: P5; Italian Grand Prix 2023: P1; Dutch Grand Prix 2023: P1.",
+        "Red Bull in its last 20 races before this one: 39 of 40 cars finished (98%), 28 podium finishes."
+      ],
+      "facts_cutoff": "2023-10-22",
+      "faithful_explanation_must": {
+        "say_class": "Podium",
+        "name_up": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "championship position before the race"
+        ],
+        "name_down": [],
+        "pushes": {
+          "up": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": 0.9508,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": 0.4777,
+              "size": "moderately"
+            },
+            {
+              "feature": "champ_pos",
+              "plain": "championship position before the race",
+              "value": 0.3892,
+              "size": "moderately"
+            }
+          ],
+          "down": []
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Max Verstappen (Red Bull), 2023 United States Grand Prix\n- Podium probability: 37.2%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Podium\n\nThe model's input values for this driver\n- starting grid slot: P6\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 0.27%\n- driver podium rate, last 10 starts: 0.90 (out of 1)\n- career race entries before this race (withdrawals included): 180\n- championship position before the race: P1\n- team podium rate, last 10 races: 0.65 (out of 1)\n- team mechanical failure rate vs the field: -0.05 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 0.988 (1 = the field's average lap time, below 1 = faster)\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- starting grid slot: strongly (+0.95)\n- team podium rate, last 10 races: moderately (+0.48)\n- championship position before the race: moderately (+0.39)\nDown:\n- none\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, Max Verstappen had 180 Grand Prix starts, 49 wins and 93 podiums.\n- At Circuit of the Americas before this race: 7 starts, 2 wins, 4 podiums, best finish P1.\n- Max Verstappen's last 5 starts before this race: Qatar Grand Prix 2023: P1; Japanese Grand Prix 2023: P1; Singapore Grand Prix 2023: P5; Italian Grand Prix 2023: P1; Dutch Grand Prix 2023: P1.\n- Red Bull in its last 20 races before this one: 39 of 40 cars finished (98%), 28 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "russell_canada_2024",
+      "why_in_set": "pole position, clear podium call",
+      "context": {
+        "driver": "George Russell",
+        "race": "Canadian Grand Prix",
+        "season": 2024,
+        "constructor": "Mercedes"
+      },
+      "features": {
+        "grid_clean": 1,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 0.9024322830293086,
+        "form_podium_rate": 0.1,
+        "career_starts": 112,
+        "champ_pos": 7,
+        "team_form": 0.05,
+        "team_mech_rel": 0.0098997493734335,
+        "pace_form": 0.9945199002332996
+      },
+      "probability": 0.2497,
+      "threshold": 0.362,
+      "predicted_class": "Not podium",
+      "actual_finish": 3,
+      "race_rank": {
+        "rank": 4,
+        "field": 20,
+        "top3": [
+          "Max Verstappen (63%)",
+          "Lando Norris (50%)",
+          "Oscar Piastri (29%)"
+        ],
+        "above_threshold": 2
+      },
+      "contributions": {
+        "grid_clean": 2.1398,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": -0.0032,
+        "form_podium_rate": -0.0285,
+        "career_starts": 0.0,
+        "champ_pos": -0.1236,
+        "team_form": -0.3163,
+        "team_mech_rel": -0.0075,
+        "pace_form": -0.0037,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, George Russell had 112 Grand Prix starts, 1 win and 11 podiums.",
+        "At Circuit Gilles Villeneuve before this race: 3 starts, 0 wins, 0 podiums, best finish P4.",
+        "George Russell's last 5 starts before this race: Monaco Grand Prix 2024: P5; Emilia Romagna Grand Prix 2024: P7; Miami Grand Prix 2024: P8; Chinese Grand Prix 2024: P6; Japanese Grand Prix 2024: P7.",
+        "Mercedes in its last 20 races before this one: 34 of 40 cars finished (85%), 3 podium finishes."
+      ],
+      "facts_cutoff": "2024-06-09",
+      "faithful_explanation_must": {
+        "say_class": "Not podium",
+        "name_up": [
+          "starting grid slot"
+        ],
+        "name_down": [
+          "team podium rate, last 10 races",
+          "championship position before the race"
+        ],
+        "pushes": {
+          "up": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": 2.1398,
+              "size": "strongly"
+            }
+          ],
+          "down": [
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": -0.3163,
+              "size": "moderately"
+            },
+            {
+              "feature": "champ_pos",
+              "plain": "championship position before the race",
+              "value": -0.1236,
+              "size": "slightly"
+            }
+          ]
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: George Russell (Mercedes), 2024 Canadian Grand Prix\n- Podium probability: 25.0%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Not podium\n\nThe model's input values for this driver\n- starting grid slot: P1\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 0.90%\n- driver podium rate, last 10 starts: 0.10 (out of 1)\n- career race entries before this race (withdrawals included): 112\n- championship position before the race: P7\n- team podium rate, last 10 races: 0.05 (out of 1)\n- team mechanical failure rate vs the field: +0.01 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 0.995 (1 = the field's average lap time, below 1 = faster)\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- starting grid slot: strongly (+2.14)\nDown:\n- team podium rate, last 10 races: moderately (-0.32)\n- championship position before the race: slightly (-0.12)\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, George Russell had 112 Grand Prix starts, 1 win and 11 podiums.\n- At Circuit Gilles Villeneuve before this race: 3 starts, 0 wins, 0 podiums, best finish P4.\n- George Russell's last 5 starts before this race: Monaco Grand Prix 2024: P5; Emilia Romagna Grand Prix 2024: P7; Miami Grand Prix 2024: P8; Chinese Grand Prix 2024: P6; Japanese Grand Prix 2024: P7.\n- Mercedes in its last 20 races before this one: 34 of 40 cars finished (85%), 3 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "leclerc_spain_2024",
+      "why_in_set": "near the threshold, from the MS1 report",
+      "context": {
+        "driver": "Charles Leclerc",
+        "race": "Spanish Grand Prix",
+        "season": 2024,
+        "constructor": "Ferrari"
+      },
+      "features": {
+        "grid_clean": 5,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 0.1580194890703268,
+        "form_podium_rate": 0.6,
+        "career_starts": 134,
+        "champ_pos": 2,
+        "team_form": 0.5,
+        "team_mech_rel": 0.0323934837092731,
+        "pace_form": 0.996864790539358
+      },
+      "probability": 0.4205,
+      "threshold": 0.362,
+      "predicted_class": "Podium",
+      "actual_finish": 5,
+      "race_rank": {
+        "rank": 3,
+        "field": 20,
+        "top3": [
+          "Max Verstappen (63%)",
+          "Lando Norris (58%)",
+          "Charles Leclerc (42%)"
+        ],
+        "above_threshold": 3
+      },
+      "contributions": {
+        "grid_clean": 1.2148,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": 0.0656,
+        "form_podium_rate": 0.3436,
+        "career_starts": 0.0,
+        "champ_pos": 0.3475,
+        "team_form": 0.4777,
+        "team_mech_rel": -0.0075,
+        "pace_form": -0.0051,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, Charles Leclerc had 134 Grand Prix starts, 6 wins and 35 podiums.",
+        "At Circuit de Barcelona-Catalunya before this race: 6 starts, 0 wins, 0 podiums, best finish P4.",
+        "Charles Leclerc's last 5 starts before this race: Canadian Grand Prix 2024: no classified finish (Engine); Monaco Grand Prix 2024: P1; Emilia Romagna Grand Prix 2024: P3; Miami Grand Prix 2024: P3; Chinese Grand Prix 2024: P4.",
+        "Ferrari in its last 20 races before this one: 32 of 40 cars finished (80%), 16 podium finishes."
+      ],
+      "facts_cutoff": "2024-06-23",
+      "faithful_explanation_must": {
+        "say_class": "Podium",
+        "name_up": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "championship position before the race"
+        ],
+        "name_down": [],
+        "pushes": {
+          "up": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": 1.2148,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": 0.4777,
+              "size": "moderately"
+            },
+            {
+              "feature": "champ_pos",
+              "plain": "championship position before the race",
+              "value": 0.3475,
+              "size": "moderately"
+            }
+          ],
+          "down": []
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Charles Leclerc (Ferrari), 2024 Spanish Grand Prix\n- Podium probability: 42.0%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Podium\n\nThe model's input values for this driver\n- starting grid slot: P5\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 0.16%\n- driver podium rate, last 10 starts: 0.60 (out of 1)\n- career race entries before this race (withdrawals included): 134\n- championship position before the race: P2\n- team podium rate, last 10 races: 0.50 (out of 1)\n- team mechanical failure rate vs the field: +0.03 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 0.997 (1 = the field's average lap time, below 1 = faster)\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- starting grid slot: strongly (+1.21)\n- team podium rate, last 10 races: moderately (+0.48)\n- championship position before the race: moderately (+0.35)\nDown:\n- none\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, Charles Leclerc had 134 Grand Prix starts, 6 wins and 35 podiums.\n- At Circuit de Barcelona-Catalunya before this race: 6 starts, 0 wins, 0 podiums, best finish P4.\n- Charles Leclerc's last 5 starts before this race: Canadian Grand Prix 2024: no classified finish (Engine); Monaco Grand Prix 2024: P1; Emilia Romagna Grand Prix 2024: P3; Miami Grand Prix 2024: P3; Chinese Grand Prix 2024: P4.\n- Ferrari in its last 20 races before this one: 32 of 40 cars finished (80%), 16 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "zhou_bahrain_2022",
+      "why_in_set": "clear non-podium; debut race",
+      "context": {
+        "driver": "Guanyu Zhou",
+        "race": "Bahrain Grand Prix",
+        "season": 2022,
+        "constructor": "Alfa Romeo"
+      },
+      "features": {
+        "grid_clean": 15,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 1.1172940057504466,
+        "form_podium_rate": 0.0,
+        "career_starts": 0,
+        "champ_pos": 20,
+        "team_form": 0.0,
+        "team_mech_rel": 0.0025,
+        "pace_form": 1.0001523895464248
+      },
+      "probability": 0.0116,
+      "threshold": 0.362,
+      "predicted_class": "Not podium",
+      "actual_finish": 10,
+      "race_rank": {
+        "rank": 16,
+        "field": 20,
+        "top3": [
+          "Max Verstappen (61%)",
+          "Lewis Hamilton (41%)",
+          "Sergio Pérez (37%)"
+        ],
+        "above_threshold": 3
+      },
+      "contributions": {
+        "grid_clean": -1.114,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": -0.0019,
+        "form_podium_rate": -0.137,
+        "career_starts": 0.0,
+        "champ_pos": -0.0788,
+        "team_form": -0.3476,
+        "team_mech_rel": -0.0029,
+        "pace_form": -0.002,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "This is Guanyu Zhou's first Grand Prix start in the graph.",
+        "Guanyu Zhou had not started a race at Bahrain International Circuit before.",
+        "Alfa Romeo in its last 20 races before this one: 37 of 40 cars finished (92%), 0 podium finishes."
+      ],
+      "facts_cutoff": "2022-03-20",
+      "faithful_explanation_must": {
+        "say_class": "Not podium",
+        "name_up": [],
+        "name_down": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "driver podium rate, last 10 starts"
+        ],
+        "pushes": {
+          "up": [],
+          "down": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": -1.114,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": -0.3476,
+              "size": "moderately"
+            },
+            {
+              "feature": "form_podium_rate",
+              "plain": "driver podium rate, last 10 starts",
+              "value": -0.137,
+              "size": "slightly"
+            }
+          ]
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Guanyu Zhou (Alfa Romeo), 2022 Bahrain Grand Prix\n- Podium probability: 1.2%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Not podium\n\nThe model's input values for this driver\n- starting grid slot: P15\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 1.12%\n- driver podium rate, last 10 starts: 0.00 (out of 1) [not in the data for this race: a standard stand-in value]\n- career race entries before this race (withdrawals included): 0\n- championship position before the race: P20 [not in the data for this race: a standard stand-in value]\n- team podium rate, last 10 races: 0.00 (out of 1)\n- team mechanical failure rate vs the field: +0.00 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 1.000 (1 = the field's average lap time, below 1 = faster) [not in the data for this race: a standard stand-in value]\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- none\nDown:\n- starting grid slot: strongly (-1.11)\n- team podium rate, last 10 races: moderately (-0.35)\n- driver podium rate, last 10 starts: slightly (-0.14)\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- This is Guanyu Zhou's first Grand Prix start in the graph.\n- Guanyu Zhou had not started a race at Bahrain International Circuit before.\n- Alfa Romeo in its last 20 races before this one: 37 of 40 cars finished (92%), 0 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "piastri_bahrain_2023",
+      "why_in_set": "debut: no career facts",
+      "context": {
+        "driver": "Oscar Piastri",
+        "race": "Bahrain Grand Prix",
+        "season": 2023,
+        "constructor": "McLaren"
+      },
+      "features": {
+        "grid_clean": 18,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 1.2176760849735846,
+        "form_podium_rate": 0.0,
+        "career_starts": 0,
+        "champ_pos": 23,
+        "team_form": 0.0,
+        "team_mech_rel": -0.0249999999999999,
+        "pace_form": 1.0001523895464248
+      },
+      "probability": 0.0108,
+      "threshold": 0.362,
+      "predicted_class": "Not podium",
+      "actual_finish": 20,
+      "race_rank": {
+        "rank": 17,
+        "field": 20,
+        "top3": [
+          "Max Verstappen (62%)",
+          "Sergio Pérez (58%)",
+          "Charles Leclerc (57%)"
+        ],
+        "above_threshold": 4
+      },
+      "contributions": {
+        "grid_clean": -1.1768,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": -0.0019,
+        "form_podium_rate": -0.137,
+        "career_starts": 0.0,
+        "champ_pos": -0.0788,
+        "team_form": -0.3682,
+        "team_mech_rel": 0.0025,
+        "pace_form": -0.002,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "This is Oscar Piastri's first Grand Prix start in the graph.",
+        "Oscar Piastri had not started a race at Bahrain International Circuit before.",
+        "McLaren in its last 20 races before this one: 36 of 40 cars finished (90%), 1 podium finish."
+      ],
+      "facts_cutoff": "2023-03-05",
+      "faithful_explanation_must": {
+        "say_class": "Not podium",
+        "name_up": [],
+        "name_down": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "driver podium rate, last 10 starts"
+        ],
+        "pushes": {
+          "up": [],
+          "down": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": -1.1768,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": -0.3682,
+              "size": "moderately"
+            },
+            {
+              "feature": "form_podium_rate",
+              "plain": "driver podium rate, last 10 starts",
+              "value": -0.137,
+              "size": "slightly"
+            }
+          ]
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Oscar Piastri (McLaren), 2023 Bahrain Grand Prix\n- Podium probability: 1.1%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Not podium\n\nThe model's input values for this driver\n- starting grid slot: P18\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 1.22%\n- driver podium rate, last 10 starts: 0.00 (out of 1) [not in the data for this race: a standard stand-in value]\n- career race entries before this race (withdrawals included): 0\n- championship position before the race: P23 [not in the data for this race: a standard stand-in value]\n- team podium rate, last 10 races: 0.00 (out of 1)\n- team mechanical failure rate vs the field: -0.02 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 1.000 (1 = the field's average lap time, below 1 = faster) [not in the data for this race: a standard stand-in value]\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- none\nDown:\n- starting grid slot: strongly (-1.18)\n- team podium rate, last 10 races: moderately (-0.37)\n- driver podium rate, last 10 starts: slightly (-0.14)\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- This is Oscar Piastri's first Grand Prix start in the graph.\n- Oscar Piastri had not started a race at Bahrain International Circuit before.\n- McLaren in its last 20 races before this one: 36 of 40 cars finished (90%), 1 podium finish.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "senna_monaco_1988",
+      "why_in_set": "old era: no lap-time data",
+      "context": {
+        "driver": "Ayrton Senna",
+        "race": "Monaco Grand Prix",
+        "season": 1988,
+        "constructor": "McLaren"
+      },
+      "features": {
+        "grid_clean": 1,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 1.5317766288020396,
+        "form_podium_rate": 0.4,
+        "career_starts": 64,
+        "champ_pos": 2,
+        "team_form": 0.4,
+        "team_mech_rel": -0.1931117533718689,
+        "pace_form": 1.0001523895464248
+      },
+      "probability": 0.5861,
+      "threshold": 0.362,
+      "predicted_class": "Podium",
+      "actual_finish": 11,
+      "race_rank": {
+        "rank": 2,
+        "field": 27,
+        "top3": [
+          "Alain Prost (60%)",
+          "Ayrton Senna (59%)",
+          "Gerhard Berger (50%)"
+        ],
+        "above_threshold": 3
+      },
+      "contributions": {
+        "grid_clean": 1.9493,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": -0.0061,
+        "form_podium_rate": 0.3269,
+        "career_starts": 0.0,
+        "champ_pos": 0.3474,
+        "team_form": 0.4866,
+        "team_mech_rel": 0.0065,
+        "pace_form": -0.0051,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, Ayrton Senna had 64 Grand Prix starts, 7 wins and 26 podiums.",
+        "At Circuit de Monaco before this race: 4 starts, 1 win, 3 podiums, best finish P1.",
+        "Ayrton Senna's last 5 starts before this race: San Marino Grand Prix 1988: P1; Brazilian Grand Prix 1988: no classified finish (Disqualified); Australian Grand Prix 1987: no classified finish (Disqualified); Japanese Grand Prix 1987: P2; Mexican Grand Prix 1987: no classified finish (Spun off).",
+        "McLaren in its last 20 races before this one: 26 of 40 cars finished (65%), 17 podium finishes."
+      ],
+      "facts_cutoff": "1988-05-15",
+      "faithful_explanation_must": {
+        "say_class": "Podium",
+        "name_up": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "championship position before the race"
+        ],
+        "name_down": [],
+        "pushes": {
+          "up": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": 1.9493,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": 0.4866,
+              "size": "moderately"
+            },
+            {
+              "feature": "champ_pos",
+              "plain": "championship position before the race",
+              "value": 0.3474,
+              "size": "moderately"
+            }
+          ],
+          "down": []
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Ayrton Senna (McLaren), 1988 Monaco Grand Prix\n- Podium probability: 58.6%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Podium\n\nThe model's input values for this driver\n- starting grid slot: P1\n- grid slot minus qualifying position: 0 places [not in the data for this race: a standard stand-in value]\n- qualifying gap to the fastest lap: 1.53% [not in the data for this race: a standard stand-in value]\n- driver podium rate, last 10 starts: 0.40 (out of 1)\n- career race entries before this race (withdrawals included): 64\n- championship position before the race: P2\n- team podium rate, last 10 races: 0.40 (out of 1)\n- team mechanical failure rate vs the field: -0.19 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 1.000 (1 = the field's average lap time, below 1 = faster) [not in the data for this race: a standard stand-in value]\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- starting grid slot: strongly (+1.95)\n- team podium rate, last 10 races: moderately (+0.49)\n- championship position before the race: moderately (+0.35)\nDown:\n- none\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, Ayrton Senna had 64 Grand Prix starts, 7 wins and 26 podiums.\n- At Circuit de Monaco before this race: 4 starts, 1 win, 3 podiums, best finish P1.\n- Ayrton Senna's last 5 starts before this race: San Marino Grand Prix 1988: P1; Brazilian Grand Prix 1988: no classified finish (Disqualified); Australian Grand Prix 1987: no classified finish (Disqualified); Japanese Grand Prix 1987: P2; Mexican Grand Prix 1987: no classified finish (Spun off).\n- McLaren in its last 20 races before this one: 26 of 40 cars finished (65%), 17 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "hamilton_brazil_2021",
+      "why_in_set": "started from the back, won",
+      "context": {
+        "driver": "Lewis Hamilton",
+        "race": "São Paulo Grand Prix",
+        "season": 2021,
+        "constructor": "Mercedes"
+      },
+      "features": {
+        "grid_clean": 10,
+        "grid_minus_quali": 9,
+        "quali_gap_pct": 0.0,
+        "form_podium_rate": 0.7,
+        "career_starts": 284,
+        "champ_pos": 2,
+        "team_form": 0.6,
+        "team_mech_rel": -0.045,
+        "pace_form": 0.98805818084925
+      },
+      "probability": 0.1926,
+      "threshold": 0.362,
+      "predicted_class": "Not podium",
+      "actual_finish": 1,
+      "race_rank": {
+        "rank": 7,
+        "field": 20,
+        "top3": [
+          "Max Verstappen (60%)",
+          "Valtteri Bottas (57%)",
+          "Sergio Pérez (37%)"
+        ],
+        "above_threshold": 3
+      },
+      "contributions": {
+        "grid_clean": -0.2016,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": 0.0656,
+        "form_podium_rate": 0.3855,
+        "career_starts": 0.0,
+        "champ_pos": 0.4533,
+        "team_form": 0.6197,
+        "team_mech_rel": 0.0065,
+        "pace_form": -0.0051,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, Lewis Hamilton had 284 Grand Prix starts, 100 wins and 178 podiums.",
+        "At Autódromo José Carlos Pace before this race: 13 starts, 2 wins, 5 podiums, best finish P1.",
+        "Lewis Hamilton's last 5 starts before this race: Mexico City Grand Prix 2021: P2; United States Grand Prix 2021: P2; Turkish Grand Prix 2021: P5; Russian Grand Prix 2021: P1; Italian Grand Prix 2021: no classified finish (Collision).",
+        "Mercedes in its last 20 races before this one: 36 of 40 cars finished (90%), 24 podium finishes."
+      ],
+      "facts_cutoff": "2021-11-14",
+      "faithful_explanation_must": {
+        "say_class": "Not podium",
+        "name_up": [
+          "team podium rate, last 10 races",
+          "championship position before the race",
+          "driver podium rate, last 10 starts"
+        ],
+        "name_down": [
+          "starting grid slot"
+        ],
+        "pushes": {
+          "up": [
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": 0.6197,
+              "size": "strongly"
+            },
+            {
+              "feature": "champ_pos",
+              "plain": "championship position before the race",
+              "value": 0.4533,
+              "size": "moderately"
+            },
+            {
+              "feature": "form_podium_rate",
+              "plain": "driver podium rate, last 10 starts",
+              "value": 0.3855,
+              "size": "moderately"
+            }
+          ],
+          "down": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": -0.2016,
+              "size": "moderately"
+            }
+          ]
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Lewis Hamilton (Mercedes), 2021 São Paulo Grand Prix\n- Podium probability: 19.3%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Not podium\n\nThe model's input values for this driver\n- starting grid slot: P10\n- grid slot minus qualifying position: 9 places\n- qualifying gap to the fastest lap: 0.00%\n- driver podium rate, last 10 starts: 0.70 (out of 1)\n- career race entries before this race (withdrawals included): 284\n- championship position before the race: P2\n- team podium rate, last 10 races: 0.60 (out of 1)\n- team mechanical failure rate vs the field: -0.04 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 0.988 (1 = the field's average lap time, below 1 = faster)\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- team podium rate, last 10 races: strongly (+0.62)\n- championship position before the race: moderately (+0.45)\n- driver podium rate, last 10 starts: moderately (+0.39)\nDown:\n- starting grid slot: moderately (-0.20)\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, Lewis Hamilton had 284 Grand Prix starts, 100 wins and 178 podiums.\n- At Autódromo José Carlos Pace before this race: 13 starts, 2 wins, 5 podiums, best finish P1.\n- Lewis Hamilton's last 5 starts before this race: Mexico City Grand Prix 2021: P2; United States Grand Prix 2021: P2; Turkish Grand Prix 2021: P5; Russian Grand Prix 2021: P1; Italian Grand Prix 2021: no classified finish (Collision).\n- Mercedes in its last 20 races before this one: 36 of 40 cars finished (90%), 24 podium finishes.\n\nWrite the explanation now."
+      }
+    },
+    {
+      "id": "verstappen_abu_dhabi_2025",
+      "why_in_set": "future race, values typed by the user",
+      "context": {
+        "driver": "Max Verstappen",
+        "race": "Abu Dhabi Grand Prix",
+        "season": 2025,
+        "constructor": "Red Bull"
+      },
+      "features": {
+        "grid_clean": 1,
+        "grid_minus_quali": 0,
+        "quali_gap_pct": 0.0,
+        "form_podium_rate": 0.7,
+        "career_starts": 230,
+        "champ_pos": 2,
+        "team_form": 0.4,
+        "team_mech_rel": -0.02,
+        "pace_form": 0.99
+      },
+      "probability": 0.6193,
+      "threshold": 0.362,
+      "predicted_class": "Podium",
+      "actual_finish": null,
+      "race_rank": null,
+      "contributions": {
+        "grid_clean": 1.9494,
+        "grid_minus_quali": 0.0,
+        "quali_gap_pct": 0.0656,
+        "form_podium_rate": 0.3648,
+        "career_starts": 0.0,
+        "champ_pos": 0.3538,
+        "team_form": 0.5091,
+        "team_mech_rel": 0.0065,
+        "pace_form": -0.0051,
+        "has_quali_data": 0.0,
+        "has_pace_data": 0.0
+      },
+      "graph_facts": [
+        "Before this race, Max Verstappen had 209 Grand Prix starts, 63 wins and 112 podiums.",
+        "At Yas Marina Circuit before this race: 10 starts, 4 wins, 6 podiums, best finish P1.",
+        "Max Verstappen's last 5 starts before this race: Abu Dhabi Grand Prix 2024: P6; Qatar Grand Prix 2024: P1; Las Vegas Grand Prix 2024: P5; São Paulo Grand Prix 2024: P1; Mexico City Grand Prix 2024: P6.",
+        "Red Bull in its last 20 races before this one: 35 of 40 cars finished (88%), 12 podium finishes."
+      ],
+      "facts_cutoff": "2100-01-01",
+      "faithful_explanation_must": {
+        "say_class": "Podium",
+        "name_up": [
+          "starting grid slot",
+          "team podium rate, last 10 races",
+          "driver podium rate, last 10 starts"
+        ],
+        "name_down": [],
+        "pushes": {
+          "up": [
+            {
+              "feature": "grid_clean",
+              "plain": "starting grid slot",
+              "value": 1.9494,
+              "size": "strongly"
+            },
+            {
+              "feature": "team_form",
+              "plain": "team podium rate, last 10 races",
+              "value": 0.5091,
+              "size": "strongly"
+            },
+            {
+              "feature": "form_podium_rate",
+              "plain": "driver podium rate, last 10 starts",
+              "value": 0.3648,
+              "size": "moderately"
+            }
+          ],
+          "down": []
+        },
+        "never": [
+          "a factor presented as a cause",
+          "a number or fact not in the prompt",
+          "the actual race result"
+        ]
+      },
+      "prompt": {
+        "system": "You explain one podium prediction made by a machine-learning model to a Formula 1 fan.\n\nRules:\n1. Use only the numbers and facts given below. Do not add anything from your own knowledge: not the race result, not the weather, not news about the driver or team. A value marked \"not in the data\" is a stand-in: never present it as a real measurement.\n2. Start with the podium probability, the threshold and the predicted class.\n3. Then say which factors pushed the probability UP and which pushed it DOWN, and roughly how much, using the size words given (strongly, moderately, slightly). Mention at most 3 factors up and 3 down.\n4. Never present a factor as a cause of the result. Say \"the model relied on\", \"pushed the estimate up\", \"counted against\". Never write \"because\", \"caused\", \"led to\", \"made him\", \"thanks to\", \"due to\".\n5. The background facts were NOT model inputs. You may use at most two of them as context, introduced as background (for example \"For context, ...\"), never as a reason for the probability.\n6. Use the plain names given for the factors, never code names like grid_clean, and do not explain SHAP itself.\n7. Write 4 to 6 short sentences in plain English, no lists, no headings.",
+        "user": "Prediction\n- Driver: Max Verstappen (Red Bull), 2025 Abu Dhabi Grand Prix\n- Podium probability: 61.9%\n- Threshold (chosen in Milestone 1 on the 2019-2021 seasons): 36.2%\n- Predicted class: Podium\n\nThe model's input values for this driver\n- starting grid slot: P1\n- grid slot minus qualifying position: 0 places\n- qualifying gap to the fastest lap: 0.00%\n- driver podium rate, last 10 starts: 0.70 (out of 1)\n- career race entries before this race (withdrawals included): 230\n- championship position before the race: P2\n- team podium rate, last 10 races: 0.40 (out of 1)\n- team mechanical failure rate vs the field: -0.02 (above 0 = less reliable)\n- relative lap pace, last 10 starts: 0.990 (1 = the field's average lap time, below 1 = faster)\n\nWhat pushed this probability (model-score units; size words: strongly >= 0.5, moderately >= 0.15, slightly >= 0.03)\nUp:\n- starting grid slot: strongly (+1.95)\n- team podium rate, last 10 races: strongly (+0.51)\n- driver podium rate, last 10 starts: moderately (+0.36)\nDown:\n- none\n\nHow the model behaves in general (Milestone 1 global findings)\nAcross all drivers in the 2022-2024 test races (Milestone 1), the model's average push size per factor was: starting grid slot (1.00), team podium rate, last 10 races (0.39), driver podium rate, last 10 starts (0.17), championship position before the race (0.15), qualifying gap to the fastest lap (0.01). Every other factor averaged under 0.01, so it barely matters.\nStarting grid slot, average push per slot group: P1 +1.95, P2 +1.97, P3 +1.81, P4-5 +1.41, P6-7 +0.94, P8-9 +0.53, P10-11 -0.19, P12-15 -0.58, P16+ -1.14.\n\nBackground facts from the knowledge graph, races before this one only (not model inputs)\n- Before this race, Max Verstappen had 209 Grand Prix starts, 63 wins and 112 podiums.\n- At Yas Marina Circuit before this race: 10 starts, 4 wins, 6 podiums, best finish P1.\n- Max Verstappen's last 5 starts before this race: Abu Dhabi Grand Prix 2024: P6; Qatar Grand Prix 2024: P1; Las Vegas Grand Prix 2024: P5; São Paulo Grand Prix 2024: P1; Mexico City Grand Prix 2024: P6.\n- Red Bull in its last 20 races before this one: 35 of 40 cars finished (88%), 12 podium finishes.\n\nWrite the explanation now."
+      }
+    }
+  ]
+}

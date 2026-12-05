@@ -117,7 +117,7 @@ def export(ns: dict) -> None:
                             ("form_podium_rate", [-0.01, 0, 0.2, 0.4, 0.6, 0.8, 1],
                              ["0", "up to 0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1"])]:
         t = ns["shap_by_value"](f, bins, labels)
-        by_value[f] = {str(k): round(float(v), 3) for k, v in t[f"option {o}"].items()}
+        by_value[f] = {str(k): round(float(v), 3) for k, v in t.set_index("values")[f"option {o}"].items()}
     global_shap = {
         "source": "Milestone 1 notebook section 11, option C gradient boosting, test part 2022-2024",
         "base_value": round(float(sv.base_values[0]), 4),

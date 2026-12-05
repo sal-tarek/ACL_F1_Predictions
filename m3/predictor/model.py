@@ -24,6 +24,8 @@ import pandas as pd
 
 from pipeline.contracts import PredictionResult
 
+from .facts import pre_race_facts
+
 DIR = Path(__file__).resolve().parent.parent / "models" / "c_gb"
 FLAGS = ["has_quali_data", "has_pace_data"]
 
@@ -154,7 +156,7 @@ def predict(features: dict, context: dict) -> PredictionResult:
         threshold=threshold,
         contributions=contributions,
         actual_finish=int(row["finish"]) if row is not None else None,
-        graph_facts=[],                                # step 4: facts from races before this one
+        graph_facts=pre_race_facts(context),           # graph facts from races BEFORE this one only
         race_rank=race_rank(context, prob),
     )
 

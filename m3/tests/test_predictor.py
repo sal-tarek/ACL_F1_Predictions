@@ -61,7 +61,7 @@ def test_known_race_defaults_and_actual_finish():
     res = M.predict({k: vals[k] for k in M.form_features()},
                     {"driver": "Lando Norris", "race": "Miami Grand Prix", "season": 2024})
     assert res.actual_finish == 1                                # Norris won Miami 2024
-    assert res.predicted_class in ("Podium", "Not podium") and res.graph_facts == []
+    assert res.predicted_class in ("Podium", "Not podium") and isinstance(res.graph_facts, list)
 
 
 def test_unknown_race_has_no_actual_finish_and_modern_flags():
