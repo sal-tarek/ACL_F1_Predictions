@@ -1,0 +1,1931 @@
+{
+  "nlu": "member1 (rules+replace)",
+  "retrieval": "graph (Neo4j)",
+  "models": [
+    "stub/qa-check"
+  ],
+  "passed": 32,
+  "items": 38,
+  "by_category": {
+    "plain": "14/18",
+    "follow_up": "4/5",
+    "ambiguous": "4/5",
+    "out_of_scope": "4/4",
+    "empty": "4/4",
+    "prediction": "2/2"
+  },
+  "failures_by_stage": {
+    "intent": 4,
+    "entity": 2
+  },
+  "results": [
+    {
+      "id": "dp1",
+      "category": "plain",
+      "question_type": "driver_performance: season totals",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many points did Lewis Hamilton score in 2020?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Lewis Hamilton",
+              "season": 2020
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Lewis Hamilton",
+              "season": 2020
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Lewis Hamilton, starts is 16, wins is 11, podiums is 14, points is 347.0, poles is 10, fastest laps is 6, avg finish is 1.88, best finish is 1, did not finish is 0, first season is 2020, last season is 2020, teams is ['Mercedes'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "dp2",
+      "category": "plain",
+      "question_type": "driver_performance: record at a circuit",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many races has Kimi Räikkönen won at Spa?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Kimi Räikkönen",
+              "circuit": "Circuit de Spa-Francorchamps"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Kimi Räikkönen",
+              "circuit": "Circuit de Spa-Francorchamps"
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Kimi Räikkönen, starts is 17, wins is 4, podiums is 5, points is 87.0, poles is 1, fastest laps is 2, avg finish is 9.88, best finish is 1, did not finish is 5, first season is 2001, last season is 2021, teams is ['Ferrari', 'Alfa Romeo', 'Lotus F1', 'McLaren', 'Sauber'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "cp1",
+      "category": "plain",
+      "question_type": "constructor_performance: driver line-up",
+      "ok": false,
+      "stage": "intent",
+      "failed_turn": "Who were Mercedes' drivers in 2016?",
+      "turns": [
+        {
+          "user": "Who were Mercedes' drivers in 2016?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "template": "constructor_totals",
+            "params": {
+              "constructor": "Mercedes",
+              "season": 2016
+            }
+          },
+          "ok": false,
+          "stage": "intent",
+          "got": {
+            "outcome": "rephrase",
+            "intent": null,
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "Could you rephrase that? For example: “How many wins did Lewis Hamilton have in 2019?” or “Who won the 2019 German Grand Prix?”",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "category": "plain",
+      "question_type": "constructor_performance: record at a circuit",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many wins has Williams had at Silverstone?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "template": "constructor_totals",
+            "params": {
+              "constructor": "Williams",
+              "circuit": "Silverstone Circuit"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "params": {
+              "constructor": "Williams",
+              "circuit": "Silverstone Circuit"
+            },
+            "template": "constructor_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, team is Williams, races is 44, entries is 87, wins is 8, podiums is 18, points is 207.0, poles is 11, finished is 70, reliability is 0.805, first season is 1975, last season is 2024, main drivers is ['Nigel Mansell (5 races)', 'Riccardo Patrese (5 races)', 'Ralf Schumacher (5 races)', 'Valtteri Bottas (4 races)', 'Damon Hill (4 races)', 'Nicholas Latifi (4 races)', 'Felipe Massa (4 races)', 'Juan Pablo Montoya (4 races)', 'Nico Rosberg (4 races)', 'George Russell (4 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "hh1",
+      "category": "plain",
+      "question_type": "head_to_head: finishing ahead in shared races",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who finished ahead more often in 2016, Lewis Hamilton or Nico Rosberg?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "head_to_head",
+            "template": "h2h_compare",
+            "params": {
+              "driver": "Lewis Hamilton",
+              "driver2": "Nico Rosberg",
+              "season": 2016
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "head_to_head",
+            "params": {
+              "driver": "Lewis Hamilton",
+              "driver2": "Nico Rosberg",
+              "season": 2016
+            },
+            "template": "h2h_compare",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Lewis Hamilton, starts is 21, wins is 10, podiums is 17, points is 380.0, poles is 12, shared races is 21, finished ahead in shared races is 11, races as teammates is 21, finished ahead as teammates is 11, podiums as teammates is 17, shared qualifying sessions is 21, out qualified is 12. (2 rows retrieved.)",
+                "error": false
+              }
+            ]
+          },
+          "rows": 2,
+          "gold_rows": 2
+        }
+      ]
+    },
+    {
+      "id": "hh2",
+      "category": "plain",
+      "question_type": "head_to_head: totals side by side over years",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who scored more podiums between 2010 and 2013, Vettel or Alonso?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "head_to_head",
+            "template": "h2h_compare",
+            "params": {
+              "driver": "Sebastian Vettel",
+              "driver2": "Fernando Alonso",
+              "year_from": 2010,
+              "year_to": 2013
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "head_to_head",
+            "params": {
+              "driver": "Sebastian Vettel",
+              "driver2": "Fernando Alonso",
+              "year_from": 2010,
+              "year_to": 2013
+            },
+            "template": "h2h_compare",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Sebastian Vettel, starts is 77, wins is 34, podiums is 53, points is 1326.0, poles is 40, shared races is 77, finished ahead in shared races is 49, races as teammates is 0, finished ahead as teammates is 0, podiums as teammates is 0, shared qualifying sessions is 77, out qualified is 68. (2 rows retrieved.)",
+                "error": false
+              }
+            ]
+          },
+          "rows": 2,
+          "gold_rows": 2
+        }
+      ]
+    },
+    {
+      "id": "rc1",
+      "category": "plain",
+      "question_type": "race_circuit_facts: race winner (name changed over the years)",
+      "ok": false,
+      "stage": "entity",
+      "failed_turn": "Who won the 2008 Brazilian Grand Prix?",
+      "turns": [
+        {
+          "user": "Who won the 2008 Brazilian Grand Prix?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "template": "race_results",
+            "params": {
+              "race": "Brazilian Grand Prix",
+              "season": 2008
+            }
+          },
+          "ok": false,
+          "stage": "entity",
+          "got": {
+            "outcome": "clarification",
+            "intent": "race_circuit_facts",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": [
+              "Brazilian Grand Prix",
+              "São Paulo Grand Prix"
+            ],
+            "text": "That name matches more than one Grand Prix. Which one do you mean: Brazilian Grand Prix or São Paulo Grand Prix?",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 20
+        }
+      ]
+    },
+    {
+      "id": "rc2",
+      "category": "plain",
+      "question_type": "race_circuit_facts: most successful at a circuit",
+      "ok": false,
+      "stage": "intent",
+      "failed_turn": "Which driver has won the most races at Suzuka?",
+      "turns": [
+        {
+          "user": "Which driver has won the most races at Suzuka?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "template": "circuit_history",
+            "params": {
+              "circuit": "Suzuka Circuit"
+            }
+          },
+          "ok": false,
+          "stage": "intent",
+          "got": {
+            "outcome": "answer",
+            "intent": "season_history",
+            "params": {},
+            "template": "season_records",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, first season is 1950, last season is 2024, races is 1125, drivers is 789, teams is 211, most wins drivers is ['Lewis Hamilton: 105', 'Michael Schumacher: 91', 'Max Verstappen: 63', 'Sebastian Vettel: 53', 'Alain Prost: 51'], most podiums drivers is ['Lewis Hamilton: 202', 'Michael Schumacher: 155', 'Sebastian Vettel: 122', 'Max Verstappen: 112', 'Alain Prost: 106'], most points drivers is ['Lewis Hamilton: 4820.5', 'Sebastian Vettel: 3098.0', 'Max Verstappen: 2912.5', 'Fernando Alonso: 2329.0', 'Kimi Räikkönen: 1873.0'], most poles drivers is ['Lewis Hamilton: 104', 'Michael Schumacher: 68', 'Ayrton Senna: 65', 'Sebastian Vettel: 57', 'Max Verstappen: 40'], most starts drivers is ['Fernando Alonso: 402', 'Lewis Hamilton: 356', 'Kimi Räikkönen: 351', 'Rubens Barrichello: 326', 'Michael Schumacher: 308'], most wins teams is ['Ferrari: 248', 'McLaren: 185', 'Mercedes: 129', 'Red Bull: 122', 'Williams: 114'], most podiums teams is ['Ferrari: 841', 'McLaren: 508', 'Williams: 313', 'Mercedes: 298', 'Red Bull: 282'], most points teams is ['Ferrari: 11091.27', 'Mercedes: 7730.64', 'Red Bull: 7673.0', 'McLaren: 7022.5', 'Williams: 3641.0'], drivers changed teams is None, team changes is None.",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "qg1",
+      "category": "plain",
+      "question_type": "qualifying_grid: pole for one race",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who was on pole for the 2022 Japanese Grand Prix?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "qualifying_grid",
+            "template": "race_grid",
+            "params": {
+              "race": "Japanese Grand Prix",
+              "season": 2022
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "qualifying_grid",
+            "params": {
+              "race": "Japanese Grand Prix",
+              "season": 2022
+            },
+            "template": "race_grid",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, race is Japanese Grand Prix, season is 2022, date is 2022-10-09, circuit is Suzuka Circuit, pole sitter is Max Verstappen, pole team is Red Bull, pole lap time is 1:29.304, fastest in qualifying is Max Verstappen, most places gained is ['Nicholas Latifi: +11 (grid 20, finished 9)', 'Lance Stroll: +7 (grid 19, finished 12)', 'Kevin Magnussen: +4 (grid 18, finished 14)', 'Sebastian Vettel: +3 (grid 9, finished 6)', 'Sergio Pérez: +2 (grid 4, finished 2)'], driver grid is None, driver qualifying position is None, driver q1 is None, driver q2 is None, driver q3 is None, driver finish is None, starting grid is ['grid 1: Max Verstappen (Red Bull), qualified 1, finished 1', 'grid 2: Charles Leclerc (Ferrari), qualified 2, finished 3', 'grid 3: Carlos Sainz (Ferrari), qualified 3, finished R', 'grid 4: Sergio Pérez (Red Bull), qualified 4, finished 2', 'grid 5: Esteban Ocon (Alpine F1 Team), qualified 5, finished 4', 'grid 6: Lewis Hamilton (Mercedes), qualified 6, finished 5', 'grid 7: Fernando Alonso (Alpine F1 Team), qualified 7, finished 7', 'grid 8: George Russell (Mercedes), qualified 8, finished 8', 'grid 9: Sebastian Vettel (Aston Martin), qualified 9, finished 6', 'grid 10: Lando Norris (McLaren), qualified 10, finished 10', 'grid 11: Daniel Ricciardo (McLaren), qualified 11, finished 11', 'grid 12: Valtteri Bottas (Alfa Romeo), qualified 12, finished 15', 'grid 13: Yuki Tsunoda (AlphaTauri), qualified 13, finished 13', 'grid 14: Guanyu Zhou (Alfa Romeo), qualified 14, finished 16', 'grid 15: Mick Schumacher (Haas F1 Team), qualified 15, finished 17', 'grid 16: Alexander Albon (Williams), qualified 16, finished R', 'grid 17: Pierre Gasly (AlphaTauri), qualified 17, finished 18', 'grid 18: Kevin Magnussen (Haas F1 Team), qualified 18, finished 14', 'grid 19: Lance Stroll (Aston Martin), qualified 19, finished 12', 'grid 20: Nicholas Latifi (Williams), qualified 20, finished 9'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "qg2",
+      "category": "plain",
+      "question_type": "qualifying_grid: pole count",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many poles did Sebastian Vettel take in 2011?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "qualifying_grid",
+            "template": "driver_quali_totals",
+            "params": {
+              "driver": "Sebastian Vettel",
+              "season": 2011
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "qualifying_grid",
+            "params": {
+              "driver": "Sebastian Vettel",
+              "season": 2011
+            },
+            "template": "driver_quali_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Sebastian Vettel, starts is 19, poles is 15, front row starts is 18, avg grid is 1.26, qualifying sessions is 19, avg qualifying position is 1.26, best qualifying position is 1, fastest in qualifying is 15, q2 appearances is 19, q3 appearances is 19.",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "ps1",
+      "category": "plain",
+      "question_type": "pit_stops: fastest stop in one race",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "pit_stops",
+            "template": "race_pitstops",
+            "params": {
+              "race": "Qatar Grand Prix",
+              "season": 2023
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "pit_stops",
+            "params": {
+              "race": "Qatar Grand Prix",
+              "season": 2023
+            },
+            "template": "race_pitstops",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, race is Qatar Grand Prix, season is 2023, circuit is Losail International Circuit, total stops is 54, drivers who stopped is 18, avg stops per driver is 3.0, fastest stops is ['Oscar Piastri: 27.489 s on lap 43', 'Charles Leclerc: 27.513 s on lap 43', 'Yuki Tsunoda: 27.596 s on lap 22', 'Lando Norris: 27.611 s on lap 27', 'Lando Norris: 27.677 s on lap 44'], avg stop seconds is 29.322, driver stops is 0, driver stop list is [], stops per driver is ['George Russell: 4', 'Alexander Albon: 3', 'Fernando Alonso: 3', 'Valtteri Bottas: 3', 'Pierre Gasly: 3', 'Nico Hülkenberg: 3', 'Liam Lawson: 3', 'Charles Leclerc: 3', 'Kevin Magnussen: 3', 'Lando Norris: 3', 'Esteban Ocon: 3', 'Oscar Piastri: 3', 'Sergio Pérez: 3', 'Lance Stroll: 3', 'Yuki Tsunoda: 3', 'Max Verstappen: 3', 'Guanyu Zhou: 3', 'Logan Sargeant: 2'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "ps2",
+      "category": "plain",
+      "question_type": "pit_stops: season ranking",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Which driver had the fastest average pit stop in 2021?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "pit_stops",
+            "template": "season_pitstops",
+            "params": {
+              "season": 2021
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "pit_stops",
+            "params": {
+              "season": 2021
+            },
+            "template": "season_pitstops",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, total stops is 798, races with data is 21, avg stop seconds is 25.01, fastest average stop is ['Lewis Hamilton: 23.813 s over 40 stops', 'Max Verstappen: 23.908 s over 39 stops', 'Charles Leclerc: 23.921 s over 32 stops', 'Sergio Pérez: 24.048 s over 39 stops', 'Nicholas Latifi: 24.408 s over 32 stops'], fastest single stops is ['Antonio Giovinazzi: 14.881 s, Azerbaijan Grand Prix 2021 lap 47', 'Yuki Tsunoda: 14.943 s, Azerbaijan Grand Prix 2021 lap 47', 'Sebastian Vettel: 14.945 s, Azerbaijan Grand Prix 2021 lap 47', 'Daniel Ricciardo: 14.994 s, Azerbaijan Grand Prix 2021 lap 47', 'Nikita Mazepin: 15.054 s, Azerbaijan Grand Prix 2021 lap 46'], most stops is ['Lewis Hamilton: 47', 'Antonio Giovinazzi: 46', 'Sergio Pérez: 43', 'Max Verstappen: 43', 'Sebastian Vettel: 43'], driver stops is 0, driver avg stop seconds is None, driver fastest stop seconds is None.",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "sh1",
+      "category": "plain",
+      "question_type": "season_history: season leaders",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who won the most races in the 2014 season?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "season_history",
+            "template": "season_records",
+            "params": {
+              "season": 2014
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "season_history",
+            "params": {
+              "season": 2014
+            },
+            "template": "season_records",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, first season is 2014, last season is 2014, races is 19, drivers is 24, teams is 11, most wins drivers is ['Lewis Hamilton: 11', 'Nico Rosberg: 5', 'Daniel Ricciardo: 3'], most podiums drivers is ['Lewis Hamilton: 16', 'Nico Rosberg: 15', 'Daniel Ricciardo: 8', 'Valtteri Bottas: 6', 'Sebastian Vettel: 4'], most points drivers is ['Lewis Hamilton: 384.0', 'Nico Rosberg: 317.0', 'Daniel Ricciardo: 238.0', 'Valtteri Bottas: 186.0', 'Sebastian Vettel: 167.0'], most poles drivers is ['Nico Rosberg: 11', 'Lewis Hamilton: 7', 'Felipe Massa: 1'], most starts drivers is ['Adrian Sutil: 19', 'Daniel Ricciardo: 19', 'Daniil Kvyat: 19', 'Esteban Gutiérrez: 19', 'Felipe Massa: 19'], most wins teams is ['Mercedes: 16', 'Red Bull: 3'], most podiums teams is ['Mercedes: 31', 'Red Bull: 12', 'Williams: 9', 'Ferrari: 2', 'McLaren: 2'], most points teams is ['Mercedes: 701.0', 'Red Bull: 405.0', 'Williams: 320.0', 'Ferrari: 216.0', 'McLaren: 181.0'], drivers changed teams is None, team changes is None.",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "sh2",
+      "category": "plain",
+      "question_type": "season_history: team changes between seasons",
+      "ok": false,
+      "stage": "intent",
+      "failed_turn": "Which drivers switched teams between 2018 and 2019?",
+      "turns": [
+        {
+          "user": "Which drivers switched teams between 2018 and 2019?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "season_history",
+            "template": "season_records",
+            "params": {
+              "year_from": 2018,
+              "year_to": 2019
+            }
+          },
+          "ok": false,
+          "stage": "intent",
+          "got": {
+            "outcome": "rephrase",
+            "intent": null,
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "Could you rephrase that? For example: “How many wins did Lewis Hamilton have in 2019?” or “Who won the 2019 German Grand Prix?”",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "rt1",
+      "category": "plain",
+      "question_type": "retirements: a team's failures in a season",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many times did Ferrari retire with an engine failure in 2006?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "retirements",
+            "template": "retirements",
+            "params": {
+              "constructor": "Ferrari",
+              "season": 2006
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "retirements",
+            "params": {
+              "constructor": "Ferrari",
+              "season": 2006
+            },
+            "template": "retirements",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, started entries is 36, finished is 31, retirements is 5, retirement rate is 0.139, engine failures is 1, top reasons is ['Accident: 2', 'Collision: 1', 'Engine: 1', 'Track rod: 1'], retired list is ['Michael Schumacher (Ferrari): Engine, Japanese Grand Prix 2006, after 36 laps', 'Felipe Massa (Ferrari): Collision, Chinese Grand Prix 2006, after 44 laps', 'Michael Schumacher (Ferrari): Track rod, Hungarian Grand Prix 2006, after 67 laps', 'Michael Schumacher (Ferrari): Accident, Australian Grand Prix 2006, after 32 laps', 'Felipe Massa (Ferrari): Accident, Australian Grand Prix 2006, after 0 laps'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "rt2",
+      "category": "plain",
+      "question_type": "retirements: who retired in one race",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who retired from the 2021 Hungarian Grand Prix?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "retirements",
+            "template": "retirements",
+            "params": {
+              "race": "Hungarian Grand Prix",
+              "season": 2021
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "retirements",
+            "params": {
+              "race": "Hungarian Grand Prix",
+              "season": 2021
+            },
+            "template": "retirements",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, started entries is 20, finished is 13, retirements is 7, retirement rate is 0.35, engine failures is 0, top reasons is ['Collision: 6', 'Disqualified: 1'], retired list is ['Nikita Mazepin (Haas F1 Team): Collision, Hungarian Grand Prix 2021, after 3 laps', 'Lando Norris (McLaren): Collision, Hungarian Grand Prix 2021, after 2 laps', 'Valtteri Bottas (Mercedes): Collision, Hungarian Grand Prix 2021, after 0 laps', 'Sergio Pérez (Red Bull): Collision, Hungarian Grand Prix 2021, after 0 laps', 'Charles Leclerc (Ferrari): Collision, Hungarian Grand Prix 2021, after 0 laps', 'Lance Stroll (Aston Martin): Collision, Hungarian Grand Prix 2021, after 0 laps', 'Sebastian Vettel (Aston Martin): Disqualified, Hungarian Grand Prix 2021, after 70 laps'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "pr1",
+      "category": "plain",
+      "question_type": "driver_profile: nationality",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Where is Valtteri Bottas from?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "template": "driver_profile",
+            "params": {
+              "driver": "Valtteri Bottas"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "params": {
+              "driver": "Valtteri Bottas"
+            },
+            "template": "driver_profile",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Valtteri Bottas, nationality is Finnish, date of birth is 1989-08-28, years since birth is 37, car number is 77, driver code is BOT, starts is 246, seasons is 12, first race is Australian Grand Prix 2013, first race date is 2013-03-17, age at first race is 23, last race is Abu Dhabi Grand Prix 2024, last race date is 2024-12-08, teams is ['Williams (2013-2016, 77 races)', 'Mercedes (2017-2021, 101 races)', 'Alfa Romeo (2022-2023, 44 races)', 'Sauber (2024, 24 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "pr2",
+      "category": "plain",
+      "question_type": "driver_profile: birth date",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "When was Fernando Alonso born?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "template": "driver_profile",
+            "params": {
+              "driver": "Fernando Alonso"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "params": {
+              "driver": "Fernando Alonso"
+            },
+            "template": "driver_profile",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Fernando Alonso, nationality is Spanish, date of birth is 1981-07-29, years since birth is 45, car number is 14, driver code is ALO, starts is 402, seasons is 21, first race is Australian Grand Prix 2001, first race date is 2001-03-04, age at first race is 19, last race is Abu Dhabi Grand Prix 2024, last race date is 2024-12-08, teams is ['Minardi (2001, 17 races)', 'Renault (2003-2009, 105 races)', 'McLaren (2007-2018, 95 races)', 'Ferrari (2010-2014, 96 races)', 'Alpine F1 Team (2021-2022, 44 races)', 'Aston Martin (2023-2024, 45 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "fu1",
+      "category": "follow_up",
+      "question_type": "follow-up: new season ('And in 2022?')",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many podiums did Carlos Sainz get in 2021?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Carlos Sainz",
+              "season": 2021
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Carlos Sainz",
+              "season": 2021
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Carlos Sainz, starts is 22, wins is 0, podiums is 4, points is 163.5, poles is 0, fastest laps is 0, avg finish is 6.5, best finish is 2, did not finish is 0, first season is 2021, last season is 2021, teams is ['Ferrari'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        },
+        {
+          "user": "And in 2022?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Carlos Sainz",
+              "season": 2022
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Carlos Sainz",
+              "season": 2022
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Carlos Sainz, starts is 22, wins is 1, podiums is 9, points is 228.0, poles is 3, fastest laps is 2, avg finish is 7.86, best finish is 1, did not finish is 6, first season is 2022, last season is 2022, teams is ['Ferrari'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "fu2",
+      "category": "follow_up",
+      "question_type": "follow-up: new driver, same season ('What about ...?')",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many wins did Max Verstappen get in 2023?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Max Verstappen",
+              "season": 2023
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Max Verstappen",
+              "season": 2023
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Max Verstappen, starts is 22, wins is 19, podiums is 21, points is 530.0, poles is 12, fastest laps is 9, avg finish is 1.27, best finish is 1, did not finish is 0, first season is 2023, last season is 2023, teams is ['Red Bull'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        },
+        {
+          "user": "What about Sergio Pérez?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Sergio Pérez",
+              "season": 2023
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Sergio Pérez",
+              "season": 2023
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Sergio Pérez, starts is 22, wins is 2, podiums is 9, points is 260.0, poles is 2, fastest laps is 2, avg finish is 5.86, best finish is 1, did not finish is 2, first season is 2023, last season is 2023, teams is ['Red Bull'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "fu3",
+      "category": "follow_up",
+      "question_type": "follow-up: a bare year ('2020?') for a team",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many points did Ferrari score in 2019?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "template": "constructor_totals",
+            "params": {
+              "constructor": "Ferrari",
+              "season": 2019
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "params": {
+              "constructor": "Ferrari",
+              "season": 2019
+            },
+            "template": "constructor_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, team is Ferrari, races is 21, entries is 42, wins is 3, podiums is 19, points is 504.0, poles is 9, finished is 36, reliability is 0.857, first season is 2019, last season is 2019, main drivers is ['Charles Leclerc (21 races)', 'Sebastian Vettel (21 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        },
+        {
+          "user": "2020?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "template": "constructor_totals",
+            "params": {
+              "constructor": "Ferrari",
+              "season": 2020
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "constructor_performance",
+            "params": {
+              "constructor": "Ferrari",
+              "season": 2020
+            },
+            "template": "constructor_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, team is Ferrari, races is 17, entries is 34, wins is 0, podiums is 3, points is 131.0, poles is 0, finished is 28, reliability is 0.824, first season is 2020, last season is 2020, main drivers is ['Charles Leclerc (17 races)', 'Sebastian Vettel (17 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "fu4",
+      "category": "follow_up",
+      "question_type": "follow-up: pronoun with a NEW intent ('he')",
+      "ok": false,
+      "stage": "intent",
+      "failed_turn": "How many podiums did he get in 2018?",
+      "turns": [
+        {
+          "user": "What is Daniel Ricciardo's nationality?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "template": "driver_profile",
+            "params": {
+              "driver": "Daniel Ricciardo"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "params": {
+              "driver": "Daniel Ricciardo"
+            },
+            "template": "driver_profile",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Daniel Ricciardo, nationality is Australian, date of birth is 1989-07-01, years since birth is 37, car number is 3, driver code is RIC, starts is 257, seasons is 14, first race is British Grand Prix 2011, first race date is 2011-07-10, age at first race is 22, last race is Singapore Grand Prix 2024, last race date is 2024-09-22, teams is ['HRT (2011, 11 races)', 'Toro Rosso (2012-2013, 39 races)', 'Red Bull (2014-2018, 100 races)', 'Renault (2019-2020, 38 races)', 'McLaren (2021-2022, 44 races)', 'AlphaTauri (2023, 7 races)', 'RB F1 Team (2024, 18 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        },
+        {
+          "user": "How many podiums did he get in 2018?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Daniel Ricciardo",
+              "season": 2018
+            }
+          },
+          "ok": false,
+          "stage": "intent",
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_profile",
+            "params": {
+              "driver": "Daniel Ricciardo"
+            },
+            "template": "driver_profile",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Daniel Ricciardo, nationality is Australian, date of birth is 1989-07-01, years since birth is 37, car number is 3, driver code is RIC, starts is 257, seasons is 14, first race is British Grand Prix 2011, first race date is 2011-07-10, age at first race is 22, last race is Singapore Grand Prix 2024, last race date is 2024-09-22, teams is ['HRT (2011, 11 races)', 'Toro Rosso (2012-2013, 39 races)', 'Red Bull (2014-2018, 100 races)', 'Renault (2019-2020, 38 races)', 'McLaren (2021-2022, 44 races)', 'AlphaTauri (2023, 7 races)', 'RB F1 Team (2024, 18 races)'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "fu5",
+      "category": "follow_up",
+      "question_type": "follow-up after an out-of-domain message (cache kept)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who won the 2021 Italian Grand Prix?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "template": "race_results",
+            "params": {
+              "race": "Italian Grand Prix",
+              "season": 2021
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "params": {
+              "race": "Italian Grand Prix",
+              "season": 2021
+            },
+            "template": "race_results",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, race is Italian Grand Prix, season is 2021, date is 2021-09-12, circuit is Autodromo Nazionale di Monza, location is Monza, country is Italy, finish is 1, driver is Daniel Ricciardo, team is McLaren, grid is 2, points is 26.0, status is Finished, fastest lap is True, fastest lap time is 1:24.812. (20 rows retrieved.)",
+                "error": false
+              }
+            ]
+          },
+          "rows": 20,
+          "gold_rows": 20
+        },
+        {
+          "user": "What's the weather like in Monza today?",
+          "expect": {
+            "outcome": "refusal",
+            "intent": "out_of_scope"
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "refusal",
+            "intent": "out_of_scope",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, circuits, qualifying, pit stops, retirements and seasons in my knowledge graph, or predict a podium finish.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "And in 2020?",
+          "expect": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "template": "race_results",
+            "params": {
+              "race": "Italian Grand Prix",
+              "season": 2020
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "params": {
+              "race": "Italian Grand Prix",
+              "season": 2020
+            },
+            "template": "race_results",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, race is Italian Grand Prix, season is 2020, date is 2020-09-06, circuit is Autodromo Nazionale di Monza, location is Monza, country is Italy, finish is 1, driver is Pierre Gasly, team is AlphaTauri, grid is 10, points is 25.0, status is Finished, fastest lap is False, fastest lap time is 1:24.037. (20 rows retrieved.)",
+                "error": false
+              }
+            ]
+          },
+          "rows": 20,
+          "gold_rows": 20
+        }
+      ]
+    },
+    {
+      "id": "am1",
+      "category": "ambiguous",
+      "question_type": "ambiguous surname: three Schumachers",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many wins did Schumacher get?",
+          "expect": {
+            "outcome": "clarification",
+            "options_include": [
+              "Michael Schumacher",
+              "Ralf Schumacher",
+              "Mick Schumacher"
+            ]
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "clarification",
+            "intent": "driver_performance",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": [
+              "Ralf Schumacher",
+              "Michael Schumacher",
+              "Mick Schumacher"
+            ],
+            "text": "That name matches more than one driver. Which one do you mean: Ralf Schumacher, Michael Schumacher or Mick Schumacher?",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "Michael",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Michael Schumacher"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Michael Schumacher"
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Michael Schumacher, starts is 308, wins is 91, podiums is 155, points is 1566.0, poles is 68, fastest laps is 21, avg finish is 6.88, best finish is 1, did not finish is 70, first season is 1991, last season is 2012, teams is ['Ferrari', 'Mercedes', 'Benetton', 'Jordan'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "am2",
+      "category": "ambiguous",
+      "question_type": "ambiguous surname: father and son",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many wins did Villeneuve get?",
+          "expect": {
+            "outcome": "clarification",
+            "options_include": [
+              "Gilles Villeneuve",
+              "Jacques Villeneuve"
+            ]
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "clarification",
+            "intent": "driver_performance",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": [
+              "Jacques Villeneuve",
+              "Gilles Villeneuve"
+            ],
+            "text": "That name matches more than one driver. Which one do you mean: Jacques Villeneuve or Gilles Villeneuve?",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "Gilles",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Gilles Villeneuve"
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Gilles Villeneuve"
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Gilles Villeneuve, starts is 68, wins is 6, podiums is 13, points is 107.0, poles is 2, fastest laps is 0, avg finish is 10.9, best finish is 1, did not finish is 32, first season is 1977, last season is 1982, teams is ['Ferrari', 'McLaren'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "am3",
+      "category": "ambiguous",
+      "question_type": "ambiguous surname with a season",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many points did Rosberg score in 1982?",
+          "expect": {
+            "outcome": "clarification",
+            "options_include": [
+              "Keke Rosberg",
+              "Nico Rosberg"
+            ]
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "clarification",
+            "intent": "driver_performance",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": [
+              "Nico Rosberg",
+              "Keke Rosberg"
+            ],
+            "text": "That name matches more than one driver. Which one do you mean: Nico Rosberg or Keke Rosberg?",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "Keke",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Keke Rosberg",
+              "season": 1982
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Keke Rosberg",
+              "season": 1982
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, driver is Keke Rosberg, starts is 15, wins is 1, podiums is 6, points is 44.0, poles is 1, fastest laps is 0, avg finish is 6.0, best finish is 1, did not finish is 4, first season is 1982, last season is 1982, teams is ['Williams'].",
+                "error": false
+              }
+            ]
+          },
+          "rows": 1,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "am4",
+      "category": "ambiguous",
+      "question_type": "ambiguous surname: Damon, Graham and Phil Hill",
+      "ok": false,
+      "stage": "entity",
+      "failed_turn": "How many points did Hill score in 1996?",
+      "turns": [
+        {
+          "user": "How many points did Hill score in 1996?",
+          "expect": {
+            "outcome": "clarification",
+            "options_include": [
+              "Damon Hill",
+              "Graham Hill"
+            ]
+          },
+          "ok": false,
+          "stage": "entity",
+          "got": {
+            "outcome": "rephrase",
+            "intent": null,
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "Could you rephrase that? For example: “How many wins did Lewis Hamilton have in 2019?” or “Who won the 2019 German Grand Prix?”",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "Damon",
+          "expect": {
+            "outcome": "answer",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Damon Hill",
+              "season": 1996
+            }
+          },
+          "ok": false,
+          "stage": "intent",
+          "got": {
+            "outcome": "refusal",
+            "intent": "out_of_scope",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, circuits, qualifying, pit stops, retirements and seasons in my knowledge graph, or predict a podium finish.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 1
+        }
+      ]
+    },
+    {
+      "id": "am5",
+      "category": "ambiguous",
+      "question_type": "race named without a year (held in many years)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who won the British Grand Prix?",
+          "expect": {
+            "outcome": "clarification"
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "clarification",
+            "intent": "race_circuit_facts",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "Which year?",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        },
+        {
+          "user": "2019",
+          "expect": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "template": "race_results",
+            "params": {
+              "race": "British Grand Prix",
+              "season": 2019
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "answer",
+            "intent": "race_circuit_facts",
+            "params": {
+              "race": "British Grand Prix",
+              "season": 2019
+            },
+            "template": "race_results",
+            "prefill": null,
+            "options": null,
+            "text": null,
+            "answers": [
+              {
+                "model": "stub/qa-check",
+                "text": "[stub/qa-check stub] According to the knowledge graph, race is British Grand Prix, season is 2019, date is 2019-07-14, circuit is Silverstone Circuit, location is Silverstone, country is UK, finish is 1, driver is Lewis Hamilton, team is Mercedes, grid is 2, points is 26.0, status is Finished, fastest lap is True, fastest lap time is 1:27.369. (20 rows retrieved.)",
+                "error": false
+              }
+            ]
+          },
+          "rows": 20,
+          "gold_rows": 20
+        }
+      ]
+    },
+    {
+      "id": "os1",
+      "category": "out_of_scope",
+      "question_type": "F1 words, not in the graph (weather)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "What will the weather be at Silverstone this weekend?",
+          "expect": {
+            "outcome": "refusal",
+            "intent": "out_of_scope"
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "refusal",
+            "intent": "out_of_scope",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, circuits, qualifying, pit stops, retirements and seasons in my knowledge graph, or predict a podium finish.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        }
+      ]
+    },
+    {
+      "id": "os2",
+      "category": "out_of_scope",
+      "question_type": "outside Formula 1",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who won the 2022 football World Cup?",
+          "expect": {
+            "outcome": "refusal",
+            "intent": "out_of_scope"
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "refusal",
+            "intent": "out_of_scope",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, circuits, qualifying, pit stops, retirements and seasons in my knowledge graph, or predict a podium finish.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        }
+      ]
+    },
+    {
+      "id": "os3",
+      "category": "out_of_scope",
+      "question_type": "about a driver, not in the graph (salary)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How much does Lewis Hamilton earn per year?",
+          "expect": {
+            "outcome": "refusal",
+            "intent": "out_of_scope"
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "refusal",
+            "intent": "out_of_scope",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, circuits, qualifying, pit stops, retirements and seasons in my knowledge graph, or predict a podium finish.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        }
+      ]
+    },
+    {
+      "id": "os4",
+      "category": "out_of_scope",
+      "question_type": "about a race, not in the graph (tyres)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "What tyres did Hamilton use at the 2021 Abu Dhabi Grand Prix?",
+          "expect": {
+            "outcome": "refusal",
+            "intent": "out_of_scope"
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "refusal",
+            "intent": "out_of_scope",
+            "params": null,
+            "template": null,
+            "prefill": null,
+            "options": null,
+            "text": "I don't have the knowledge to answer that. I can answer questions about Formula 1 drivers, teams, races, circuits, qualifying, pit stops, retirements and seasons in my knowledge graph, or predict a podium finish.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        }
+      ]
+    },
+    {
+      "id": "em1",
+      "category": "empty",
+      "question_type": "a race that was not held (Monaco 2020, cancelled)",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who won the 2020 Monaco Grand Prix?",
+          "expect": {
+            "outcome": "no_data",
+            "intent": "race_circuit_facts",
+            "template": "race_results",
+            "params": {
+              "race": "Monaco Grand Prix",
+              "season": 2020
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "no_data",
+            "intent": "race_circuit_facts",
+            "params": {
+              "race": "Monaco Grand Prix",
+              "season": 2020
+            },
+            "template": "race_results",
+            "prefill": null,
+            "options": null,
+            "text": "The knowledge graph has no data for that question.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 0
+        }
+      ]
+    },
+    {
+      "id": "em2",
+      "category": "empty",
+      "question_type": "no pit-stop data before 2011",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Show me the pit stops at the 1995 Monaco Grand Prix",
+          "expect": {
+            "outcome": "no_data",
+            "intent": "pit_stops",
+            "template": "race_pitstops",
+            "params": {
+              "race": "Monaco Grand Prix",
+              "season": 1995
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "no_data",
+            "intent": "pit_stops",
+            "params": {
+              "race": "Monaco Grand Prix",
+              "season": 1995
+            },
+            "template": "race_pitstops",
+            "prefill": null,
+            "options": null,
+            "text": "The knowledge graph has no data for that question.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 0
+        }
+      ]
+    },
+    {
+      "id": "em3",
+      "category": "empty",
+      "question_type": "a season before the driver's debut",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "How many podiums did Lando Norris get in 2015?",
+          "expect": {
+            "outcome": "no_data",
+            "intent": "driver_performance",
+            "template": "driver_totals",
+            "params": {
+              "driver": "Lando Norris",
+              "season": 2015
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "no_data",
+            "intent": "driver_performance",
+            "params": {
+              "driver": "Lando Norris",
+              "season": 2015
+            },
+            "template": "driver_totals",
+            "prefill": null,
+            "options": null,
+            "text": "The knowledge graph has no data for that question.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 0
+        }
+      ]
+    },
+    {
+      "id": "em4",
+      "category": "empty",
+      "question_type": "retirements in a race that was not held",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Who retired from the 2020 Monaco Grand Prix?",
+          "expect": {
+            "outcome": "no_data",
+            "intent": "retirements",
+            "template": "retirements",
+            "params": {
+              "race": "Monaco Grand Prix",
+              "season": 2020
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "no_data",
+            "intent": "retirements",
+            "params": {
+              "race": "Monaco Grand Prix",
+              "season": 2020
+            },
+            "template": "retirements",
+            "prefill": null,
+            "options": null,
+            "text": "The knowledge graph has no data for that question.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": 0
+        }
+      ]
+    },
+    {
+      "id": "pp1",
+      "category": "prediction",
+      "question_type": "podium prediction: driver and race",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Predict whether Charles Leclerc finishes on the podium at the 2024 Monaco Grand Prix",
+          "expect": {
+            "outcome": "route_prediction",
+            "intent": "podium_prediction",
+            "prefill": {
+              "driver": "Charles Leclerc",
+              "race": "Monaco Grand Prix",
+              "season": 2024
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "route_prediction",
+            "intent": "podium_prediction",
+            "params": {
+              "driver": "Charles Leclerc",
+              "race": "Monaco Grand Prix",
+              "season": 2024
+            },
+            "template": null,
+            "prefill": {
+              "driver": "Charles Leclerc",
+              "race": "Monaco Grand Prix",
+              "season": 2024
+            },
+            "options": null,
+            "text": "Opening the prediction view for **Charles Leclerc** at the **2024 Monaco Grand Prix**. Check the pre-filled values, then press **Predict**.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        }
+      ]
+    },
+    {
+      "id": "pp2",
+      "category": "prediction",
+      "question_type": "podium prediction with a grid slot",
+      "ok": true,
+      "stage": null,
+      "failed_turn": null,
+      "turns": [
+        {
+          "user": "Will Oscar Piastri get a podium at the 2024 Italian Grand Prix starting from P2?",
+          "expect": {
+            "outcome": "route_prediction",
+            "intent": "podium_prediction",
+            "prefill": {
+              "driver": "Oscar Piastri",
+              "race": "Italian Grand Prix",
+              "season": 2024,
+              "grid_position": 2
+            }
+          },
+          "ok": true,
+          "stage": null,
+          "got": {
+            "outcome": "route_prediction",
+            "intent": "podium_prediction",
+            "params": {
+              "driver": "Oscar Piastri",
+              "race": "Italian Grand Prix",
+              "season": 2024,
+              "grid_position": 2
+            },
+            "template": null,
+            "prefill": {
+              "driver": "Oscar Piastri",
+              "race": "Italian Grand Prix",
+              "season": 2024,
+              "grid_position": 2
+            },
+            "options": null,
+            "text": "Opening the prediction view for **Oscar Piastri** at the **2024 Italian Grand Prix**. Check the pre-filled values, then press **Predict**.",
+            "answers": null
+          },
+          "rows": 0,
+          "gold_rows": null
+        }
+      ]
+    }
+  ]
+}
