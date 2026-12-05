@@ -52,6 +52,19 @@ def test_spec_followup_sequence(env):
     assert r["trace"]["entities"] == {"driver": "Lando Norris", "season": 2019}
 
 
+def test_new_question_does_not_reuse_cached_slots(env):
+    """Brief 1.b: only a follow-up reuses the cache; a new question uses what it names."""
+    state, _ = env
+    ask(env, "How many wins did Lewis Hamilton have at Silverstone before 2020?")
+    assert state.cache.entities.get("circuit")
+    r = ask(env, "How many podiums did Charles Leclerc get in 2022?")
+    assert r["trace"]["params"]["driver"] == "Charles Leclerc"
+    assert "circuit" not in r["trace"]["params"]           # no stale Silverstone
+    assert state.cache.entities.get("circuit")          # still kept for a later follow-up
+    r = ask(env, "And at Silverstone?")                  # a follow-up DOES reuse the cache
+    assert r["trace"]["params"]["driver"] == "Charles Leclerc"
+
+
 def test_range_replaced_by_single_season(env):
     r = ask(env, "How reliable was Williams between 2014 and 2021?")
     assert r["trace"]["params"] == {"constructor": "Williams", "year_from": 2014, "year_to": 2021}

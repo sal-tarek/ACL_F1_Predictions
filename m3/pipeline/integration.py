@@ -116,6 +116,13 @@ def _process(state: SessionState, message: str, turn: int, models: list[str],
 
     # ---- 3. Merge with the cache ------------------------------------------------
     entities, provenance = state.cache.merge(ext.entities)
+    if not is_followup:
+        # Brief 1.b: only a FOLLOW-UP reuses the cache. A new question uses only
+        # what it names, otherwise an old slot narrows it silently (e.g. a cached
+        # "Silverstone" sent along with "How many podiums did Leclerc get in 2022?").
+        # The cache itself keeps every slot for later follow-ups.
+        entities = {k: v for k, v in entities.items() if provenance.get(k) == "message"}
+        provenance = {k: "message" for k in entities}
     for slot in ext.ambiguous:            # don't silently reuse a cached value
         entities.pop(slot, None)
         provenance.pop(slot, None)

@@ -1,6 +1,7 @@
 """Intent registry: which entity slots each intent needs.
 
-Matches the 11 agreed intents in m3/INTENTS.md (keep the two in sync).
+Matches the 11 agreed intents and their question types in the team doc
+"F1 Assistant: Final Intents and Question Types" (5 Dec) and m3/INTENTS.md.
 The integration layer uses this to decide when to ask a clarifying question
 ("missing entity") and which cached slots to pass to the template.
 
@@ -18,24 +19,24 @@ PODIUM_PREDICTION = "podium_prediction"
 
 INTENTS = {
     "driver_performance": {
-        "description": "How one driver did, over a season, a career, or at a circuit",
+        "description": "How one driver did: a season, a career, at a circuit, with a team",
         "required": ["driver"],
-        "uses": ["driver", "circuit", "season", "year_from", "year_to"],
+        "uses": ["driver", "constructor", "circuit", "season", "year_from", "year_to"],
     },
     "constructor_performance": {
-        "description": "How one team did, over a season, a period or its history",
+        "description": "How one team did (season, period, history, at a circuit) and who drove for it",
         "required": ["constructor"],
         "uses": ["constructor", "circuit", "season", "year_from", "year_to"],
     },
     "head_to_head": {
-        "description": "Comparing two drivers in the races they both drove",
+        "description": "Two drivers compared, as teammates (shared races) or rivals (totals)",
         "required": ["driver", "driver2"],
         "uses": ["driver", "driver2", "constructor", "season", "year_from", "year_to"],
     },
     "race_circuit_facts": {
-        "description": "Facts about one race (name + year) or one circuit",
+        "description": "One race's full results (name + year) or one circuit's history",
         "required": ["race|circuit"],
-        "uses": ["race", "season", "circuit"],
+        "uses": ["race", "season", "circuit"],   # a driver's finish is read from the full results
     },
     "qualifying_grid": {
         "description": "Qualifying results and starting positions",
@@ -48,17 +49,17 @@ INTENTS = {
         "uses": ["driver", "race", "circuit", "season"],
     },
     "season_history": {
-        "description": "Facts about a whole season",
-        "required": ["season"],
-        "uses": ["season"],
+        "description": "A season's leaders and counts, team changes between seasons, all-time records",
+        "required": [],          # no year = every season (1950-2024), stated in the answer
+        "uses": ["season", "year_from", "year_to"],
     },
     "retirements": {
         "description": "Who did not finish races, and why",
-        "required": ["time"],
+        "required": ["driver|constructor|race|season|year_from"],   # any one of them
         "uses": ["driver", "constructor", "race", "season", "year_from", "year_to"],
     },
     "driver_profile": {
-        "description": "Facts about a driver as a person",
+        "description": "A driver as a person: nationality, birth date and age, teams, debut, number",
         "required": ["driver"],
         "uses": ["driver"],
     },

@@ -65,6 +65,8 @@ class RetrievalResult:
     params: dict
     rows: list
     graph: Optional[GraphData] = None
+    scope: str = ""                 # what the figures cover and exclude, for the LLM prompt
+                                    # e.g. "Grand Prix results 1950-2024; sprint races not included"
 
 
 @dataclass
